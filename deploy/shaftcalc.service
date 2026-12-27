@@ -1,0 +1,37 @@
+# deploy/shaftcalc.service —— systemd 单元模板（占位符由 scripts/bootstrap_server.sh 替换）
+# 手工安装：
+#   sed -e 's#__PROJ__#/home/ubuntu/shaftcalc/app#g' \
+#       -e 's#__VENV__#/home/ubuntu/shaftcalc/venv#g' \
+#       -e 's#__PORT__#8010#g' \
+#       deploy/shaftcalc.service | sudo tee /etc/systemd/system/shaftcalc.service
+#   sudo systemctl daemon-reload && sudo systemctl enable --now shaftcalc
+[Unit]
+Description=DIN743 轴校核 Web (FastAPI :__PORT__)
+After=network.target
+
+[Service]
+WorkingDirectory=__PROJ__/backend
+ExecStart=__VENV__/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port __PORT__ --workers 1
+Restart=always
+RestartSec=3
+User=ubuntu
+Environment=PYTHONUNBUFFERED=1
+# 日志：默认 stderr → journald（journalctl -u shaftcalc）；要落文件可加
+# Environment=SHAFTCALC_LOG_FILE=/var/log/shaftcalc/shaftcalc.log
+# （5MB×3 轮转，目录需可写）
+# Environment=SHAFTCALC_LOG_LEVEL=INFO
+#
+# 资源限制（SC-016，2026-12-27）：
+#   本机 1 核 2 线程 → 昂贵计算（/api/calculate、/api/fem、/api/fem3d）并发上限取 2（默认 4）；
+#   公网入口限流 120 次/分钟（默认 0 = 关；线上另有 Caddy basicauth 挡在门外）。
+#   FEM 同时运行数由 SHAFTCALC_FEM_MAX_RUNNING 控（默认 1，2 核 3.6G 跑两个会 OOM）。
+Environment=SHAFTCALC_MAX_CONCURRENT_CALC=2
+Environment=SHAFTCALC_RATE_LIMIT_PER_MIN=120
+#
+# 资源限制（2 核 3.6G 机器，另有 board/ytdl/docdl/counter 在跑 + 定时任务）：
+# 单 worker，并发靠 FastAPI 线程池（计算是同步阻塞调用），不靠多进程。
+MemoryMax=900M
+TasksMax=128
+
+[Install]
+WantedBy=multi-user.target

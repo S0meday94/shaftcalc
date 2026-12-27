@@ -1,0 +1,2355 @@
+{
+ "params": {
+  "B_extFr_DE_bearing": {
+   "__float__": "-0.0"
+  },
+  "B_extFr_NDE_bearing": {
+   "__float__": "-0.0"
+  },
+  "B_extMxy_DE_bearing_force": {
+   "__float__": "0.0"
+  },
+  "B_extMxy_DE_bearing_mid": {
+   "__float__": "0.0"
+  },
+  "B_extMxy_NDE_bearing_force": {
+   "__float__": "0.0"
+  },
+  "B_extMxy_NDE_bearing_mid": {
+   "__float__": "0.0"
+  },
+  "B_extMxy_gear_force1": {
+   "__float__": "0.0"
+  },
+  "B_extMxy_gear_force2": {
+   "__float__": "0.0"
+  },
+  "B_extMxy_start": {
+   "__float__": "0.0"
+  },
+  "DE_bearing_R": {
+   "__float__": "0.5"
+  },
+  "DE_bearing_T": {
+   "__float__": "26.25"
+  },
+  "DE_bearing_Y": {
+   "__float__": "1.43"
+  },
+  "DE_bearing_a": {
+   "__float__": "25.0"
+  },
+  "DE_bearing_a_ball": {
+   "__float__": "25.0"
+  },
+  "DE_bearing_e": {
+   "__float__": "0.42"
+  },
+  "DE_bearing_group": "圆锥滚子轴承",
+  "DE_bearing_mounting": "正装",
+  "DE_bearing_mountingstyle": "单侧固定",
+  "DE_bearing_pos": {
+   "__float__": "164.03"
+  },
+  "Ext_bending": {
+   "__float__": "0.0"
+  },
+  "Ext_bending_pos": {
+   "__float__": "0.0"
+  },
+  "Ext_force_axial": {
+   "__float__": "0.0"
+  },
+  "Ext_force_radial": {
+   "__float__": "0.0"
+  },
+  "Ext_force_radial_pos": {
+   "__float__": "0.0"
+  },
+  "FR_Mxy_ext_radial_force": {
+   "__float__": "0.0"
+  },
+  "FR_Mxy_start": {
+   "__float__": "0.0"
+  },
+  "FR_extFr_xy_DE_bearing": {
+   "__float__": "-0.0"
+  },
+  "FR_extFr_xy_NDE_bearing": {
+   "__float__": "-0.0"
+  },
+  "FR_extMxy_DE_bearing_force": {
+   "__float__": "0.0"
+  },
+  "FR_extMxy_NDE_bearing_force": {
+   "__float__": "0.0"
+  },
+  "Fa_DE_bearing": {
+   "__float__": "5087.541293464893"
+  },
+  "Fa_NDE_bearing": {
+   "__float__": "-1547.160511824121"
+  },
+  "FrM_DE_bearing_force": {
+   "__float__": "np.float64(0.0)"
+  },
+  "FrM_DE_bearing_mid": {
+   "__float__": "np.float64(129.78724361704664)"
+  },
+  "FrM_NDE_bearing_force": {
+   "__float__": "np.float64(0.0)"
+  },
+  "FrM_NDE_bearing_mid": {
+   "__float__": "np.float64(52.545438882826694)"
+  },
+  "FrM_gear_force1": {
+   "__float__": "np.float64(438.2163817116199)"
+  },
+  "FrM_gear_force2": {
+   "__float__": "np.float64(375.34036658827574)"
+  },
+  "Fr_DE_bearing": {
+   "__float__": "10929.452094067086"
+  },
+  "Fr_NDE_bearing": {
+   "__float__": "4424.879063816986"
+  },
+  "Fr_xy_DE_bearing": {
+   "__float__": "-6241.480872552467"
+  },
+  "Fr_xy_DE_total": {
+   "__float__": "-6241.480872552467"
+  },
+  "Fr_xy_NDE_bearing": {
+   "__float__": "1262.738979833838"
+  },
+  "Fr_xy_NDE_total": {
+   "__float__": "1262.738979833838"
+  },
+  "Fr_xz_DE_bearing": {
+   "__float__": "8972.0030981977"
+  },
+  "Fr_xz_DE_total": {
+   "__float__": "8972.0030981977"
+  },
+  "Fr_xz_NDE_bearing": {
+   "__float__": "4240.877857026076"
+  },
+  "Fr_xz_NDE_total": {
+   "__float__": "4240.877857026076"
+  },
+  "Fs_DE_bearing": {
+   "__float__": "3821.4867461773033"
+  },
+  "Fs_NDE_bearing": {
+   "__float__": "-1547.160511824121"
+  },
+  "Kb": {
+   "__float__": "1.0"
+  },
+  "Kt": {
+   "__float__": "1.0"
+  },
+  "Kzd": {
+   "__float__": "1.0"
+  },
+  "Load_direction": "顺时针",
+  "Load_power": {
+   "__float__": "7.5"
+  },
+  "Load_rev": {
+   "__float__": "53.7"
+  },
+  "M_gear_moment": {
+   "__float__": "-357364.00954939646"
+  },
+  "Mxy_DE_bearing_force": {
+   "__float__": "0.0"
+  },
+  "Mxy_DE_bearing_mid": {
+   "__float__": "74.11758536156054"
+  },
+  "Mxy_NDE_bearing_force": {
+   "__float__": "0.0"
+  },
+  "Mxy_NDE_bearing_mid": {
+   "__float__": "-14.995025385526827"
+  },
+  "Mxy_gear_force1": {
+   "__float__": "-250.25217558499116"
+  },
+  "Mxy_gear_force2": {
+   "__float__": "107.11183396440529"
+  },
+  "Mxz_DE_bearing_force": {
+   "__float__": "0.0"
+  },
+  "Mxz_DE_bearing_mid": {
+   "__float__": "-106.54253679109767"
+  },
+  "Mxz_NDE_bearing_force": {
+   "__float__": "0.0"
+  },
+  "Mxz_NDE_bearing_mid": {
+   "__float__": "-50.36042455218465"
+  },
+  "Mxz_gear_force1": {
+   "__float__": "359.7324642222368"
+  },
+  "Mxz_gear_force2": {
+   "__float__": "359.73246422223684"
+  },
+  "NDE_bearing_R": {
+   "__float__": "0.5"
+  },
+  "NDE_bearing_T": {
+   "__float__": "26.25"
+  },
+  "NDE_bearing_Y": {
+   "__float__": "1.43"
+  },
+  "NDE_bearing_a": {
+   "__float__": "25.0"
+  },
+  "NDE_bearing_a_ball": {
+   "__float__": "25.0"
+  },
+  "NDE_bearing_e": {
+   "__float__": "0.42"
+  },
+  "NDE_bearing_group": "圆锥滚子轴承",
+  "NDE_bearing_mounting": "正装",
+  "NDE_bearing_mountingstyle": "单侧固定",
+  "NDE_bearing_pos": {
+   "__float__": "312.7"
+  },
+  "axial_stress_type": "脉动",
+  "bending_stress_type": "交变",
+  "gear_alpha_n": {
+   "__float__": "20.0"
+  },
+  "gear_b": {
+   "__float__": "52.0"
+  },
+  "gear_beta_n": {
+   "__float__": "15.0"
+  },
+  "gear_direction": "右旋",
+  "gear_dm": {
+   "__float__": "201.8788551799662"
+  },
+  "gear_force_axial": {
+   "__float__": "-3540.380781640772"
+  },
+  "gear_force_radial": {
+   "__float__": "4978.741892718629"
+  },
+  "gear_force_t": {
+   "__float__": "-13212.880955223776"
+  },
+  "gear_info": {
+   "end": {
+    "__float__": "216.0"
+   },
+   "pos": {
+    "__float__": "216.0"
+   },
+   "start": {
+    "__float__": "164.0"
+   },
+   "width": {
+    "__float__": "52.0"
+   }
+  },
+  "gear_mn": {
+   "__float__": "3.0"
+  },
+  "gear_pos": {
+   "__float__": "242.0"
+  },
+  "gear_z": 65,
+  "key_type": "平键",
+  "material": "1C45",
+  "o_DE_bearing_force": {
+   "__float__": "175.905"
+  },
+  "o_DE_bearing_mid": {
+   "__float__": "164.03"
+  },
+  "o_Ext_bending": {
+   "__float__": "0.0"
+  },
+  "o_Ext_force_radial": {
+   "__float__": "0.0"
+  },
+  "o_NDE_bearing_force": {
+   "__float__": "300.825"
+  },
+  "o_NDE_bearing_mid": {
+   "__float__": "312.7"
+  },
+  "o_gear_force": {
+   "__float__": "216.0"
+  },
+  "parallel_key_count": "单键",
+  "parallel_key_len": {
+   "__float__": "40.0"
+  },
+  "parallel_key_pos": {
+   "__float__": "180.0"
+  },
+  "rect_notch_m": {
+   "__float__": "0.0"
+  },
+  "rect_notch_pos": {
+   "__float__": "0.0"
+  },
+  "rect_notch_r": {
+   "__float__": "0.0"
+  },
+  "rect_notch_t": {
+   "__float__": "0.0"
+  },
+  "segment_1": {
+   "K1_d_eff_sigma_B": {
+    "__float__": "0.8182677988726351"
+   },
+   "K1_d_eff_sigma_S": {
+    "__float__": "0.7623501985257536"
+   },
+   "d_eff": {
+    "__float__": "80.0"
+   },
+   "diameter": {
+    "__float__": "60.0"
+   },
+   "end_position": {
+    "__float__": "120.0"
+   },
+   "length": {
+    "__float__": "120.0"
+   },
+   "segment_index": 1,
+   "sigma_B": 700,
+   "sigma_B_d": {
+    "__float__": "572.7874592108445"
+   },
+   "sigma_S": 490,
+   "sigma_S_d": {
+    "__float__": "373.55159727761924"
+   },
+   "sigma_bW": 350,
+   "sigma_bWK_dB": {
+    "__float__": "286.39372960542227"
+   },
+   "sigma_zdW": 280,
+   "sigma_zdWK_dB": {
+    "__float__": "229.11498368433783"
+   },
+   "start_position": {
+    "__float__": "0.0"
+   },
+   "surface_roughness": {
+    "__float__": "25.0"
+   },
+   "tau_tW": 210,
+   "tau_tWK_dB": {
+    "__float__": "171.83623776325337"
+   }
+  },
+  "segment_2": {
+   "K1_d_eff_sigma_B": {
+    "__float__": "0.8182677988726351"
+   },
+   "K1_d_eff_sigma_S": {
+    "__float__": "0.7623501985257536"
+   },
+   "d_eff": {
+    "__float__": "80.0"
+   },
+   "diameter": {
+    "__float__": "70.0"
+   },
+   "end_position": {
+    "__float__": "198.0"
+   },
+   "length": {
+    "__float__": "78.0"
+   },
+   "segment_index": 2,
+   "sigma_B": 700,
+   "sigma_B_d": {
+    "__float__": "572.7874592108445"
+   },
+   "sigma_S": 490,
+   "sigma_S_d": {
+    "__float__": "373.55159727761924"
+   },
+   "sigma_bW": 350,
+   "sigma_bWK_dB": {
+    "__float__": "286.39372960542227"
+   },
+   "sigma_zdW": 280,
+   "sigma_zdWK_dB": {
+    "__float__": "229.11498368433783"
+   },
+   "start_position": {
+    "__float__": "120.0"
+   },
+   "surface_roughness": {
+    "__float__": "25.0"
+   },
+   "tau_tW": 210,
+   "tau_tWK_dB": {
+    "__float__": "171.83623776325337"
+   }
+  },
+  "segment_3": {
+   "K1_d_eff_sigma_B": {
+    "__float__": "0.8182677988726351"
+   },
+   "K1_d_eff_sigma_S": {
+    "__float__": "0.7623501985257536"
+   },
+   "d_eff": {
+    "__float__": "80.0"
+   },
+   "diameter": {
+    "__float__": "72.0"
+   },
+   "end_position": {
+    "__float__": "242.0"
+   },
+   "length": {
+    "__float__": "44.0"
+   },
+   "segment_index": 3,
+   "sigma_B": 700,
+   "sigma_B_d": {
+    "__float__": "572.7874592108445"
+   },
+   "sigma_S": 490,
+   "sigma_S_d": {
+    "__float__": "373.55159727761924"
+   },
+   "sigma_bW": 350,
+   "sigma_bWK_dB": {
+    "__float__": "286.39372960542227"
+   },
+   "sigma_zdW": 280,
+   "sigma_zdWK_dB": {
+    "__float__": "229.11498368433783"
+   },
+   "start_position": {
+    "__float__": "198.0"
+   },
+   "surface_roughness": {
+    "__float__": "25.0"
+   },
+   "tau_tW": 210,
+   "tau_tWK_dB": {
+    "__float__": "171.83623776325337"
+   }
+  },
+  "segment_4": {
+   "K1_d_eff_sigma_B": {
+    "__float__": "0.8182677988726351"
+   },
+   "K1_d_eff_sigma_S": {
+    "__float__": "0.7623501985257536"
+   },
+   "d_eff": {
+    "__float__": "80.0"
+   },
+   "diameter": {
+    "__float__": "79.0"
+   },
+   "end_position": {
+    "__float__": "299.57"
+   },
+   "length": {
+    "__float__": "57.57"
+   },
+   "segment_index": 4,
+   "sigma_B": 700,
+   "sigma_B_d": {
+    "__float__": "572.7874592108445"
+   },
+   "sigma_S": 490,
+   "sigma_S_d": {
+    "__float__": "373.55159727761924"
+   },
+   "sigma_bW": 350,
+   "sigma_bWK_dB": {
+    "__float__": "286.39372960542227"
+   },
+   "sigma_zdW": 280,
+   "sigma_zdWK_dB": {
+    "__float__": "229.11498368433783"
+   },
+   "start_position": {
+    "__float__": "242.0"
+   },
+   "surface_roughness": {
+    "__float__": "25.0"
+   },
+   "tau_tW": 210,
+   "tau_tWK_dB": {
+    "__float__": "171.83623776325337"
+   }
+  },
+  "segment_5": {
+   "K1_d_eff_sigma_B": {
+    "__float__": "0.8182677988726351"
+   },
+   "K1_d_eff_sigma_S": {
+    "__float__": "0.7623501985257536"
+   },
+   "d_eff": {
+    "__float__": "80.0"
+   },
+   "diameter": {
+    "__float__": "70.0"
+   },
+   "end_position": {
+    "__float__": "322.82"
+   },
+   "length": {
+    "__float__": "23.25"
+   },
+   "segment_index": 5,
+   "sigma_B": 700,
+   "sigma_B_d": {
+    "__float__": "572.7874592108445"
+   },
+   "sigma_S": 490,
+   "sigma_S_d": {
+    "__float__": "373.55159727761924"
+   },
+   "sigma_bW": 350,
+   "sigma_bWK_dB": {
+    "__float__": "286.39372960542227"
+   },
+   "sigma_zdW": 280,
+   "sigma_zdWK_dB": {
+    "__float__": "229.11498368433783"
+   },
+   "start_position": {
+    "__float__": "299.57"
+   },
+   "surface_roughness": {
+    "__float__": "25.0"
+   },
+   "tau_tW": 210,
+   "tau_tWK_dB": {
+    "__float__": "171.83623776325337"
+   }
+  },
+  "segments": [
+   {
+    "end": {
+     "__float__": "160.0"
+    },
+    "start": {
+     "__float__": "0.0"
+    },
+    "type": "zero"
+   },
+   {
+    "end": {
+     "__float__": "200.0"
+    },
+    "from": {
+     "__float__": "0.0"
+    },
+    "start": {
+     "__float__": "160.0"
+    },
+    "to": {
+     "__float__": "1333.7988826815642"
+    },
+    "type": "ramp_up"
+   },
+   {
+    "end": {
+     "__float__": "164.0"
+    },
+    "start": {
+     "__float__": "200.0"
+    },
+    "type": "constant",
+    "value": {
+     "__float__": "1333.7988826815642"
+    }
+   },
+   {
+    "end": {
+     "__float__": "216.0"
+    },
+    "from": {
+     "__float__": "1333.7988826815642"
+    },
+    "start": {
+     "__float__": "164.0"
+    },
+    "to": {
+     "__float__": "0.0"
+    },
+    "type": "ramp_down"
+   },
+   {
+    "end": {
+     "__float__": "inf"
+    },
+    "start": {
+     "__float__": "216.0"
+    },
+    "type": "zero"
+   }
+  ],
+  "shaft_material_properties": {
+   "segment_1": {
+    "K1_d_eff_sigma_B": {
+     "__float__": "0.8182677988726351"
+    },
+    "K1_d_eff_sigma_S": {
+     "__float__": "0.7623501985257536"
+    },
+    "d_eff": {
+     "__float__": "80.0"
+    },
+    "diameter": {
+     "__float__": "60.0"
+    },
+    "end_position": {
+     "__float__": "120.0"
+    },
+    "length": {
+     "__float__": "120.0"
+    },
+    "segment_index": 1,
+    "sigma_B": 700,
+    "sigma_B_d": {
+     "__float__": "572.7874592108445"
+    },
+    "sigma_S": 490,
+    "sigma_S_d": {
+     "__float__": "373.55159727761924"
+    },
+    "sigma_bW": 350,
+    "sigma_bWK_dB": {
+     "__float__": "286.39372960542227"
+    },
+    "sigma_zdW": 280,
+    "sigma_zdWK_dB": {
+     "__float__": "229.11498368433783"
+    },
+    "start_position": {
+     "__float__": "0.0"
+    },
+    "surface_roughness": {
+     "__float__": "25.0"
+    },
+    "tau_tW": 210,
+    "tau_tWK_dB": {
+     "__float__": "171.83623776325337"
+    }
+   },
+   "segment_2": {
+    "K1_d_eff_sigma_B": {
+     "__float__": "0.8182677988726351"
+    },
+    "K1_d_eff_sigma_S": {
+     "__float__": "0.7623501985257536"
+    },
+    "d_eff": {
+     "__float__": "80.0"
+    },
+    "diameter": {
+     "__float__": "70.0"
+    },
+    "end_position": {
+     "__float__": "198.0"
+    },
+    "length": {
+     "__float__": "78.0"
+    },
+    "segment_index": 2,
+    "sigma_B": 700,
+    "sigma_B_d": {
+     "__float__": "572.7874592108445"
+    },
+    "sigma_S": 490,
+    "sigma_S_d": {
+     "__float__": "373.55159727761924"
+    },
+    "sigma_bW": 350,
+    "sigma_bWK_dB": {
+     "__float__": "286.39372960542227"
+    },
+    "sigma_zdW": 280,
+    "sigma_zdWK_dB": {
+     "__float__": "229.11498368433783"
+    },
+    "start_position": {
+     "__float__": "120.0"
+    },
+    "surface_roughness": {
+     "__float__": "25.0"
+    },
+    "tau_tW": 210,
+    "tau_tWK_dB": {
+     "__float__": "171.83623776325337"
+    }
+   },
+   "segment_3": {
+    "K1_d_eff_sigma_B": {
+     "__float__": "0.8182677988726351"
+    },
+    "K1_d_eff_sigma_S": {
+     "__float__": "0.7623501985257536"
+    },
+    "d_eff": {
+     "__float__": "80.0"
+    },
+    "diameter": {
+     "__float__": "72.0"
+    },
+    "end_position": {
+     "__float__": "242.0"
+    },
+    "length": {
+     "__float__": "44.0"
+    },
+    "segment_index": 3,
+    "sigma_B": 700,
+    "sigma_B_d": {
+     "__float__": "572.7874592108445"
+    },
+    "sigma_S": 490,
+    "sigma_S_d": {
+     "__float__": "373.55159727761924"
+    },
+    "sigma_bW": 350,
+    "sigma_bWK_dB": {
+     "__float__": "286.39372960542227"
+    },
+    "sigma_zdW": 280,
+    "sigma_zdWK_dB": {
+     "__float__": "229.11498368433783"
+    },
+    "start_position": {
+     "__float__": "198.0"
+    },
+    "surface_roughness": {
+     "__float__": "25.0"
+    },
+    "tau_tW": 210,
+    "tau_tWK_dB": {
+     "__float__": "171.83623776325337"
+    }
+   },
+   "segment_4": {
+    "K1_d_eff_sigma_B": {
+     "__float__": "0.8182677988726351"
+    },
+    "K1_d_eff_sigma_S": {
+     "__float__": "0.7623501985257536"
+    },
+    "d_eff": {
+     "__float__": "80.0"
+    },
+    "diameter": {
+     "__float__": "79.0"
+    },
+    "end_position": {
+     "__float__": "299.57"
+    },
+    "length": {
+     "__float__": "57.57"
+    },
+    "segment_index": 4,
+    "sigma_B": 700,
+    "sigma_B_d": {
+     "__float__": "572.7874592108445"
+    },
+    "sigma_S": 490,
+    "sigma_S_d": {
+     "__float__": "373.55159727761924"
+    },
+    "sigma_bW": 350,
+    "sigma_bWK_dB": {
+     "__float__": "286.39372960542227"
+    },
+    "sigma_zdW": 280,
+    "sigma_zdWK_dB": {
+     "__float__": "229.11498368433783"
+    },
+    "start_position": {
+     "__float__": "242.0"
+    },
+    "surface_roughness": {
+     "__float__": "25.0"
+    },
+    "tau_tW": 210,
+    "tau_tWK_dB": {
+     "__float__": "171.83623776325337"
+    }
+   },
+   "segment_5": {
+    "K1_d_eff_sigma_B": {
+     "__float__": "0.8182677988726351"
+    },
+    "K1_d_eff_sigma_S": {
+     "__float__": "0.7623501985257536"
+    },
+    "d_eff": {
+     "__float__": "80.0"
+    },
+    "diameter": {
+     "__float__": "70.0"
+    },
+    "end_position": {
+     "__float__": "322.82"
+    },
+    "length": {
+     "__float__": "23.25"
+    },
+    "segment_index": 5,
+    "sigma_B": 700,
+    "sigma_B_d": {
+     "__float__": "572.7874592108445"
+    },
+    "sigma_S": 490,
+    "sigma_S_d": {
+     "__float__": "373.55159727761924"
+    },
+    "sigma_bW": 350,
+    "sigma_bWK_dB": {
+     "__float__": "286.39372960542227"
+    },
+    "sigma_zdW": 280,
+    "sigma_zdWK_dB": {
+     "__float__": "229.11498368433783"
+    },
+    "start_position": {
+     "__float__": "299.57"
+    },
+    "surface_roughness": {
+     "__float__": "25.0"
+    },
+    "tau_tW": 210,
+    "tau_tWK_dB": {
+     "__float__": "171.83623776325337"
+    }
+   }
+  },
+  "shaft_segments": [
+   {
+    "Rz": {
+     "__float__": "25.0"
+    },
+    "deff": {
+     "__float__": "80.0"
+    },
+    "diameter": {
+     "__float__": "60.0"
+    },
+    "inner": {
+     "__float__": "0.0"
+    },
+    "length": {
+     "__float__": "120.0"
+    }
+   },
+   {
+    "Rz": {
+     "__float__": "25.0"
+    },
+    "deff": {
+     "__float__": "80.0"
+    },
+    "diameter": {
+     "__float__": "70.0"
+    },
+    "inner": {
+     "__float__": "0.0"
+    },
+    "length": {
+     "__float__": "78.0"
+    }
+   },
+   {
+    "Rz": {
+     "__float__": "25.0"
+    },
+    "deff": {
+     "__float__": "80.0"
+    },
+    "diameter": {
+     "__float__": "72.0"
+    },
+    "inner": {
+     "__float__": "0.0"
+    },
+    "length": {
+     "__float__": "44.0"
+    }
+   },
+   {
+    "Rz": {
+     "__float__": "25.0"
+    },
+    "deff": {
+     "__float__": "80.0"
+    },
+    "diameter": {
+     "__float__": "79.0"
+    },
+    "inner": {
+     "__float__": "0.0"
+    },
+    "length": {
+     "__float__": "57.57"
+    }
+   },
+   {
+    "Rz": {
+     "__float__": "25.0"
+    },
+    "deff": {
+     "__float__": "80.0"
+    },
+    "diameter": {
+     "__float__": "70.0"
+    },
+    "inner": {
+     "__float__": "0.0"
+    },
+    "length": {
+     "__float__": "23.25"
+    }
+   }
+  ],
+  "splined_key_b": {
+   "__float__": "0.0"
+  },
+  "splined_key_d": {
+   "__float__": "0.0"
+  },
+  "splined_key_len": {
+   "__float__": "0.0"
+  },
+  "splined_key_pos": {
+   "__float__": "0.0"
+  },
+  "splined_key_z": {
+   "__float__": "0.0"
+  },
+  "torque_end": {
+   "__float__": "216.0"
+  },
+  "torque_func": "<callable torque_at_position>",
+  "torque_start": {
+   "__float__": "160.0"
+  },
+  "torque_value": {
+   "__float__": "1333.7988826815642"
+  },
+  "torsion_stress_type": "脉动",
+  "total_length": {
+   "__float__": "322.82"
+  },
+  "trans_hole_pos": {
+   "__float__": "0.0"
+  },
+  "trans_hole_r": {
+   "__float__": "0.0"
+  },
+  "u_notch_pos": {
+   "__float__": "0.0"
+  },
+  "u_notch_r": {
+   "__float__": "0.0"
+  },
+  "u_notch_t": {
+   "__float__": "0.0"
+  },
+  "undercut_standard": "DIN509E",
+  "v_notch_pos": {
+   "__float__": "0.0"
+  },
+  "v_notch_t": {
+   "__float__": "0.0"
+  },
+  "valid_keys": [
+   {
+    "len": {
+     "__float__": "40.0"
+    },
+    "pos": {
+     "__float__": "180.0"
+    },
+    "type": "parallel"
+   }
+  ]
+ },
+ "proj": "/home/ubuntu/engineering/din743_calc/baseline",
+ "safety_factors": {
+  "parallel_key_平键结束_2": {
+   "K1_d_eff_sigma_B": {
+    "__float__": "0.8182677988726351"
+   },
+   "K1_d_eff_sigma_S": {
+    "__float__": "0.7623501985257536"
+   },
+   "K2F_b": {
+    "__float__": "1.2"
+   },
+   "K2F_tau": {
+    "__float__": "1.2"
+   },
+   "K2F_zd": {
+    "__float__": "1.0"
+   },
+   "K2_d_b": {
+    "__float__": "0.8508817198903246"
+   },
+   "K2_d_tau": {
+    "__float__": "0.8508817198903246"
+   },
+   "K2_d_zd": {
+    "__float__": "1.0"
+   },
+   "K3_dBK_b": {
+    "__float__": "0.9569556508757813"
+   },
+   "K3_dBK_t": {
+    "__float__": "0.9816523476021302"
+   },
+   "K3_dBK_zd": {
+    "__float__": "0.9569556508757813"
+   },
+   "K3_d_b": {
+    "__float__": "0.9425657844068004"
+   },
+   "K3_d_t": {
+    "__float__": "0.9755186674932103"
+   },
+   "K3_d_zd": {
+    "__float__": "0.9425657844068004"
+   },
+   "KF_sigma": {
+    "__float__": "1.0"
+   },
+   "KF_tau": {
+    "__float__": "1.0"
+   },
+   "KV": {
+    "__float__": "1.0"
+   },
+   "K_sigma_b": {
+    "__float__": "2.896474652289489"
+   },
+   "K_sigma_zd": {
+    "__float__": "2.4645573337588105"
+   },
+   "K_tau": {
+    "__float__": "1.725944598277172"
+   },
+   "SB": {
+    "__float__": "19.08047577959776"
+   },
+   "SF": {
+    "__float__": "7.490889195080344"
+   },
+   "area": {
+    "__float__": "3848.4510006474966"
+   },
+   "bending_section_modulus": {
+    "__float__": "33673.94625566559"
+   },
+   "beta_sigma_b": {
+    "__float__": "2.4645573337588105"
+   },
+   "beta_sigma_dBK": {
+    "__float__": "2.4274974648866423"
+   },
+   "beta_sigma_zd": {
+    "__float__": "2.4645573337588105"
+   },
+   "beta_tau": {
+    "__float__": "1.4685747082174951"
+   },
+   "beta_tau_dBK": {
+    "__float__": "1.45939858033652"
+   },
+   "diameter": {
+    "__float__": "70.0"
+   },
+   "gamaF_b": {
+    "__float__": "1.0"
+   },
+   "gamaF_tau": {
+    "__float__": "1.0"
+   },
+   "gamaF_zd": {
+    "__float__": "1.0"
+   },
+   "is_junction": true,
+   "name": "平键结束",
+   "position": {
+    "__float__": "200.0"
+   },
+   "psi_b_sigma_K": {
+    "__float__": "0.09446529169804167"
+   },
+   "psi_tau_t_K": {
+    "__float__": "0.09518101090861983"
+   },
+   "psi_zd_sigma_K": {
+    "__float__": "0.088317481310147"
+   },
+   "shaft_diameter": {
+    "__float__": "70.0"
+   },
+   "sigma_B_d": {
+    "__float__": "572.7874592108445"
+   },
+   "sigma_S_d": {
+    "__float__": "373.55159727761924"
+   },
+   "sigma_bADK": {
+    "__float__": "np.float64(86.4570885326609)"
+   },
+   "sigma_bFK": {
+    "__float__": "448.2619167331431"
+   },
+   "sigma_bWK": {
+    "__float__": "98.8766566208495"
+   },
+   "sigma_bWK_dB": {
+    "__float__": "286.39372960542227"
+   },
+   "sigma_zdADK": {
+    "__float__": "20.19521491841353"
+   },
+   "sigma_zdFK": {
+    "__float__": "373.55159727761924"
+   },
+   "sigma_zdWK": {
+    "__float__": "92.9639495685434"
+   },
+   "sigma_zdWK_dB": {
+    "__float__": "229.11498368433783"
+   },
+   "stress_at_position": {
+    "sigma_ba": {
+     "__float__": "np.float64(7.188758956082698)"
+    },
+    "sigma_bm": {
+     "__float__": "0.0"
+    },
+    "sigma_bmax": {
+     "__float__": "np.float64(7.188758956082698)"
+    },
+    "sigma_mv": {
+     "__float__": "10.931695802378966"
+    },
+    "sigma_zda": {
+     "__float__": "0.6247741859869388"
+    },
+    "sigma_zdm": {
+     "__float__": "0.6247741859869388"
+    },
+    "sigma_zdmax": {
+     "__float__": "1.2495483719738776"
+    },
+    "tau_mv": {
+     "__float__": "6.311417514202598"
+    },
+    "tau_ta": {
+     "__float__": "np.float64(6.301101235294094)"
+    },
+    "tau_tm": {
+     "__float__": "np.float64(6.301101235294094)"
+    },
+    "tau_tmax": {
+     "__float__": "np.float64(12.602202470588187)"
+    }
+   },
+   "surface_roughness": {
+    "__float__": "25.0"
+   },
+   "tau_tADK": {
+    "__float__": "np.float64(90.89504491214647)"
+   },
+   "tau_tFK": {
+    "__float__": "258.8041382933378"
+   },
+   "tau_tWK": {
+    "__float__": "99.56069153944995"
+   },
+   "tau_tWK_dB": {
+    "__float__": "171.83623776325337"
+   },
+   "torsion_section_modulus": {
+    "__float__": "67347.89251133119"
+   }
+  },
+  "parallel_key_平键起始_1": {
+   "K1_d_eff_sigma_B": {
+    "__float__": "0.8182677988726351"
+   },
+   "K1_d_eff_sigma_S": {
+    "__float__": "0.7623501985257536"
+   },
+   "K2F_b": {
+    "__float__": "1.2"
+   },
+   "K2F_tau": {
+    "__float__": "1.2"
+   },
+   "K2F_zd": {
+    "__float__": "1.0"
+   },
+   "K2_d_b": {
+    "__float__": "0.8508817198903246"
+   },
+   "K2_d_tau": {
+    "__float__": "0.8508817198903246"
+   },
+   "K2_d_zd": {
+    "__float__": "1.0"
+   },
+   "K3_dBK_b": {
+    "__float__": "0.9569556508757813"
+   },
+   "K3_dBK_t": {
+    "__float__": "0.9816523476021302"
+   },
+   "K3_dBK_zd": {
+    "__float__": "0.9569556508757813"
+   },
+   "K3_d_b": {
+    "__float__": "0.9425657844068004"
+   },
+   "K3_d_t": {
+    "__float__": "0.9755186674932103"
+   },
+   "K3_d_zd": {
+    "__float__": "0.9425657844068004"
+   },
+   "KF_sigma": {
+    "__float__": "1.0"
+   },
+   "KF_tau": {
+    "__float__": "1.0"
+   },
+   "KV": {
+    "__float__": "1.0"
+   },
+   "K_sigma_b": {
+    "__float__": "2.896474652289489"
+   },
+   "K_sigma_zd": {
+    "__float__": "2.4645573337588105"
+   },
+   "K_tau": {
+    "__float__": "1.725944598277172"
+   },
+   "SB": {
+    "__float__": "93466.13285930433"
+   },
+   "SF": {
+    "__float__": "65662.14304624272"
+   },
+   "area": {
+    "__float__": "3848.4510006474966"
+   },
+   "bending_section_modulus": {
+    "__float__": "33673.94625566559"
+   },
+   "beta_sigma_b": {
+    "__float__": "2.4645573337588105"
+   },
+   "beta_sigma_dBK": {
+    "__float__": "2.4274974648866423"
+   },
+   "beta_sigma_zd": {
+    "__float__": "2.4645573337588105"
+   },
+   "beta_tau": {
+    "__float__": "1.4685747082174951"
+   },
+   "beta_tau_dBK": {
+    "__float__": "1.45939858033652"
+   },
+   "diameter": {
+    "__float__": "70.0"
+   },
+   "gamaF_b": {
+    "__float__": "1.0"
+   },
+   "gamaF_tau": {
+    "__float__": "1.0"
+   },
+   "gamaF_zd": {
+    "__float__": "1.0"
+   },
+   "is_junction": true,
+   "name": "平键起始",
+   "position": {
+    "__float__": "160.0"
+   },
+   "psi_b_sigma_K": {
+    "__float__": "0.09446529169804167"
+   },
+   "psi_tau_t_K": {
+    "__float__": "0.09518101090861983"
+   },
+   "psi_zd_sigma_K": {
+    "__float__": "0.088317481310147"
+   },
+   "shaft_diameter": {
+    "__float__": "70.0"
+   },
+   "sigma_B_d": {
+    "__float__": "572.7874592108445"
+   },
+   "sigma_S_d": {
+    "__float__": "373.55159727761924"
+   },
+   "sigma_bADK": {
+    "__float__": "0.0"
+   },
+   "sigma_bFK": {
+    "__float__": "448.2619167331431"
+   },
+   "sigma_bWK": {
+    "__float__": "98.8766566208495"
+   },
+   "sigma_bWK_dB": {
+    "__float__": "286.39372960542227"
+   },
+   "sigma_zdADK": {
+    "__float__": "0.0"
+   },
+   "sigma_zdFK": {
+    "__float__": "373.55159727761924"
+   },
+   "sigma_zdWK": {
+    "__float__": "92.9639495685434"
+   },
+   "sigma_zdWK_dB": {
+    "__float__": "229.11498368433783"
+   },
+   "stress_at_position": {
+    "sigma_ba": {
+     "__float__": "np.float64(0.0)"
+    },
+    "sigma_bm": {
+     "__float__": "0.0"
+    },
+    "sigma_bmax": {
+     "__float__": "np.float64(0.0)"
+    },
+    "sigma_mv": {
+     "__float__": "0.0023979911387150095"
+    },
+    "sigma_zda": {
+     "__float__": "0.0"
+    },
+    "sigma_zdm": {
+     "__float__": "0.0"
+    },
+    "sigma_zdmax": {
+     "__float__": "0.0"
+    },
+    "tau_mv": {
+     "__float__": "0.001384480829451448"
+    },
+    "tau_ta": {
+     "__float__": "np.float64(0.001384480829451448)"
+    },
+    "tau_tm": {
+     "__float__": "np.float64(0.001384480829451448)"
+    },
+    "tau_tmax": {
+     "__float__": "np.float64(0.002768961658902896)"
+    }
+   },
+   "surface_roughness": {
+    "__float__": "25.0"
+   },
+   "tau_tADK": {
+    "__float__": "np.float64(90.90797826822177)"
+   },
+   "tau_tFK": {
+    "__float__": "258.8041382933378"
+   },
+   "tau_tWK": {
+    "__float__": "99.56069153944995"
+   },
+   "tau_tWK_dB": {
+    "__float__": "171.83623776325337"
+   },
+   "torsion_section_modulus": {
+    "__float__": "67347.89251133119"
+   }
+  },
+  "undercut_1": {
+   "G_prime_sigma_b": {
+    "__float__": "1.5924011829763414"
+   },
+   "G_prime_sigma_zd": {
+    "__float__": "1.5924011829763414"
+   },
+   "G_prime_tau": {
+    "__float__": "0.7187499999999999"
+   },
+   "K1_d_eff_sigma_B": {
+    "__float__": "0.8182677988726351"
+   },
+   "K1_d_eff_sigma_S": {
+    "__float__": "0.7623501985257536"
+   },
+   "K2F_b": {
+    "__float__": "1.2"
+   },
+   "K2F_tau": {
+    "__float__": "1.2"
+   },
+   "K2F_zd": {
+    "__float__": "1.0"
+   },
+   "K2_d_b": {
+    "__float__": "0.8611730721041445"
+   },
+   "K2_d_tau": {
+    "__float__": "0.8611730721041445"
+   },
+   "K2_d_zd": {
+    "__float__": "1.0"
+   },
+   "KF_sigma": {
+    "__float__": "0.8594623353995502"
+   },
+   "KF_tau": {
+    "__float__": "0.9191908428547413"
+   },
+   "KV": {
+    "__float__": "1.0"
+   },
+   "K_sigma_b": {
+    "__float__": "2.5000976352252158"
+   },
+   "K_sigma_zd": {
+    "__float__": "2.367428443746989"
+   },
+   "K_tau": {
+    "__float__": "1.8215293317296197"
+   },
+   "SB": {
+    "__float__": "inf"
+   },
+   "SF": {
+    "__float__": "inf"
+   },
+   "alpha_sigma_b": {
+    "__float__": "2.367050441007157"
+   },
+   "alpha_sigma_zd": {
+    "__float__": "2.5925696078045775"
+   },
+   "alpha_tau": {
+    "__float__": "1.6698243762794602"
+   },
+   "area": {
+    "__float__": "2827.4333882308138"
+   },
+   "bending_section_modulus": {
+    "__float__": "21205.7504117311"
+   },
+   "beta_sigma_b": {
+    "__float__": "2.0121993600383887"
+   },
+   "beta_sigma_zd": {
+    "__float__": "2.2039103245555105"
+   },
+   "beta_tau": {
+    "__float__": "1.4929433906598655"
+   },
+   "d_large": {
+    "__float__": "70.0"
+   },
+   "d_small": {
+    "__float__": "60.0"
+   },
+   "diameter": {
+    "__float__": "60.0"
+   },
+   "gamaF_b": {
+    "__float__": "1.1"
+   },
+   "gamaF_tau": {
+    "__float__": "1.0"
+   },
+   "gamaF_zd": {
+    "__float__": "1.1"
+   },
+   "is_junction": true,
+   "n_sigma_b": {
+    "__float__": "1.1763498627501792"
+   },
+   "n_sigma_zd": {
+    "__float__": "1.1763498627501792"
+   },
+   "n_tau": {
+    "__float__": "1.1184780258422358"
+   },
+   "position": {
+    "__float__": "120.0"
+   },
+   "psi_b_sigma_K": {
+    "__float__": "0.11110628982771989"
+   },
+   "psi_tau_t_K": {
+    "__float__": "0.08973817997246096"
+   },
+   "psi_zd_sigma_K": {
+    "__float__": "0.09227524930615272"
+   },
+   "r": {
+    "__float__": "1.6"
+   },
+   "sigma_B_d": {
+    "__float__": "572.7874592108445"
+   },
+   "sigma_S_d": {
+    "__float__": "373.55159727761924"
+   },
+   "sigma_bADK": {
+    "__float__": "0.0"
+   },
+   "sigma_bFK": {
+    "__float__": "493.0881084064574"
+   },
+   "sigma_bWK": {
+    "__float__": "114.55301807828121"
+   },
+   "sigma_bWK_dB": {
+    "__float__": "286.39372960542227"
+   },
+   "sigma_zdADK": {
+    "__float__": "0.0"
+   },
+   "sigma_zdFK": {
+    "__float__": "410.90675700538117"
+   },
+   "sigma_zdWK": {
+    "__float__": "96.77799736228215"
+   },
+   "sigma_zdWK_dB": {
+    "__float__": "229.11498368433783"
+   },
+   "stress_at_position": {
+    "sigma_ba": {
+     "__float__": "np.float64(0.0)"
+    },
+    "sigma_bm": {
+     "__float__": "0.0"
+    },
+    "sigma_bmax": {
+     "__float__": "np.float64(0.0)"
+    },
+    "sigma_mv": {
+     "__float__": "0.0"
+    },
+    "sigma_zda": {
+     "__float__": "0.0"
+    },
+    "sigma_zdm": {
+     "__float__": "0.0"
+    },
+    "sigma_zdmax": {
+     "__float__": "0.0"
+    },
+    "tau_mv": {
+     "__float__": "0.0"
+    },
+    "tau_ta": {
+     "__float__": "0.0"
+    },
+    "tau_tm": {
+     "__float__": "0.0"
+    },
+    "tau_tmax": {
+     "__float__": "0.0"
+    }
+   },
+   "surface_roughness": {
+    "__float__": "25.0"
+   },
+   "t": {
+    "__float__": "5.3"
+   },
+   "tau_tADK": {
+    "__float__": "0.0"
+   },
+   "tau_tFK": {
+    "__float__": "258.8041382933378"
+   },
+   "tau_tWK": {
+    "__float__": "94.33624524733156"
+   },
+   "tau_tWK_dB": {
+    "__float__": "171.83623776325337"
+   },
+   "torsion_section_modulus": {
+    "__float__": "42411.5008234622"
+   }
+  },
+  "undercut_2": {
+   "G_prime_sigma_b": {
+    "__float__": "1.6939422176088315"
+   },
+   "G_prime_sigma_zd": {
+    "__float__": "1.6939422176088315"
+   },
+   "G_prime_tau": {
+    "__float__": "0.7187499999999999"
+   },
+   "K1_d_eff_sigma_B": {
+    "__float__": "0.8182677988726351"
+   },
+   "K1_d_eff_sigma_S": {
+    "__float__": "0.7623501985257536"
+   },
+   "K2F_b": {
+    "__float__": "1.2"
+   },
+   "K2F_tau": {
+    "__float__": "1.2"
+   },
+   "K2F_zd": {
+    "__float__": "1.0"
+   },
+   "K2_d_b": {
+    "__float__": "0.8508817198903246"
+   },
+   "K2_d_tau": {
+    "__float__": "0.8508817198903246"
+   },
+   "K2_d_zd": {
+    "__float__": "1.0"
+   },
+   "KF_sigma": {
+    "__float__": "0.8594623353995502"
+   },
+   "KF_tau": {
+    "__float__": "0.9191908428547413"
+   },
+   "KV": {
+    "__float__": "1.0"
+   },
+   "K_sigma_b": {
+    "__float__": "1.9936924427588147"
+   },
+   "K_sigma_zd": {
+    "__float__": "1.8832263716450113"
+   },
+   "K_tau": {
+    "__float__": "1.5474597948487956"
+   },
+   "SB": {
+    "__float__": "13.362636427086045"
+   },
+   "SF": {
+    "__float__": "7.008942298588656"
+   },
+   "alpha_sigma_b": {
+    "__float__": "1.8405052949724703"
+   },
+   "alpha_sigma_zd": {
+    "__float__": "2.0324983183316467"
+   },
+   "alpha_tau": {
+    "__float__": "1.3890394028975546"
+   },
+   "area": {
+    "__float__": "3848.4510006474966"
+   },
+   "bending_section_modulus": {
+    "__float__": "33673.94625566559"
+   },
+   "beta_sigma_b": {
+    "__float__": "1.557261876136087"
+   },
+   "beta_sigma_zd": {
+    "__float__": "1.7197082524535334"
+   },
+   "beta_tau": {
+    "__float__": "1.2419013791992746"
+   },
+   "d_large": {
+    "__float__": "72.0"
+   },
+   "d_small": {
+    "__float__": "70.0"
+   },
+   "diameter": {
+    "__float__": "70.0"
+   },
+   "gamaF_b": {
+    "__float__": "1.1"
+   },
+   "gamaF_tau": {
+    "__float__": "1.0"
+   },
+   "gamaF_zd": {
+    "__float__": "1.1"
+   },
+   "is_junction": true,
+   "n_sigma_b": {
+    "__float__": "1.1818855410107214"
+   },
+   "n_sigma_zd": {
+    "__float__": "1.1818855410107214"
+   },
+   "n_tau": {
+    "__float__": "1.1184780258422358"
+   },
+   "position": {
+    "__float__": "198.0"
+   },
+   "psi_b_sigma_K": {
+    "__float__": "0.14337390807547343"
+   },
+   "psi_tau_t_K": {
+    "__float__": "0.1073376139713772"
+   },
+   "psi_zd_sigma_K": {
+    "__float__": "0.11881943116453238"
+   },
+   "r": {
+    "__float__": "1.6"
+   },
+   "sigma_B_d": {
+    "__float__": "572.7874592108445"
+   },
+   "sigma_S_d": {
+    "__float__": "373.55159727761924"
+   },
+   "sigma_bADK": {
+    "__float__": "np.float64(108.33131276327856)"
+   },
+   "sigma_bFK": {
+    "__float__": "493.0881084064574"
+   },
+   "sigma_bWK": {
+    "__float__": "143.64990480132371"
+   },
+   "sigma_bWK_dB": {
+    "__float__": "286.39372960542227"
+   },
+   "sigma_zdADK": {
+    "__float__": "16.006691002362697"
+   },
+   "sigma_zdFK": {
+    "__float__": "410.90675700538117"
+   },
+   "sigma_zdWK": {
+    "__float__": "121.66088322361603"
+   },
+   "sigma_zdWK_dB": {
+    "__float__": "229.11498368433783"
+   },
+   "stress_at_position": {
+    "sigma_ba": {
+     "__float__": "np.float64(7.171308114141287)"
+    },
+    "sigma_bm": {
+     "__float__": "0.0"
+    },
+    "sigma_bmax": {
+     "__float__": "np.float64(7.171308114141287)"
+    },
+    "sigma_mv": {
+     "__float__": "16.307133823324303"
+    },
+    "sigma_zda": {
+     "__float__": "0.6609855877869981"
+    },
+    "sigma_zdm": {
+     "__float__": "0.6609855877869981"
+    },
+    "sigma_zdmax": {
+     "__float__": "1.3219711755739962"
+    },
+    "tau_mv": {
+     "__float__": "9.414928102607538"
+    },
+    "tau_ta": {
+     "__float__": "np.float64(9.40719071746972)"
+    },
+    "tau_tm": {
+     "__float__": "np.float64(9.40719071746972)"
+    },
+    "tau_tmax": {
+     "__float__": "np.float64(18.81438143493944)"
+    }
+   },
+   "surface_roughness": {
+    "__float__": "25.0"
+   },
+   "t": {
+    "__float__": "1.3"
+   },
+   "tau_tADK": {
+    "__float__": "np.float64(100.27223734874934)"
+   },
+   "tau_tFK": {
+    "__float__": "258.8041382933378"
+   },
+   "tau_tWK": {
+    "__float__": "111.04407257317061"
+   },
+   "tau_tWK_dB": {
+    "__float__": "171.83623776325337"
+   },
+   "torsion_section_modulus": {
+    "__float__": "67347.89251133119"
+   }
+  },
+  "undercut_3": {
+   "G_prime_sigma_b": {
+    "__float__": "1.6135689743902322"
+   },
+   "G_prime_sigma_zd": {
+    "__float__": "1.6135689743902322"
+   },
+   "G_prime_tau": {
+    "__float__": "0.7187499999999999"
+   },
+   "K1_d_eff_sigma_B": {
+    "__float__": "0.8182677988726351"
+   },
+   "K1_d_eff_sigma_S": {
+    "__float__": "0.7623501985257536"
+   },
+   "K2F_b": {
+    "__float__": "1.2"
+   },
+   "K2F_tau": {
+    "__float__": "1.2"
+   },
+   "K2F_zd": {
+    "__float__": "1.0"
+   },
+   "K2_d_b": {
+    "__float__": "0.849000985939872"
+   },
+   "K2_d_tau": {
+    "__float__": "0.849000985939872"
+   },
+   "K2_d_zd": {
+    "__float__": "1.0"
+   },
+   "KF_sigma": {
+    "__float__": "0.8594623353995502"
+   },
+   "KF_tau": {
+    "__float__": "0.9191908428547413"
+   },
+   "KV": {
+    "__float__": "1.0"
+   },
+   "K_sigma_b": {
+    "__float__": "2.5054616286476064"
+   },
+   "K_sigma_zd": {
+    "__float__": "2.306729813022276"
+   },
+   "K_tau": {
+    "__float__": "1.8051308160349828"
+   },
+   "SB": {
+    "__float__": "74.1775169185752"
+   },
+   "SF": {
+    "__float__": "15.701087734415855"
+   },
+   "alpha_sigma_b": {
+    "__float__": "2.341273784259677"
+   },
+   "alpha_sigma_zd": {
+    "__float__": "2.52367056743371"
+   },
+   "alpha_tau": {
+    "__float__": "1.630650713593765"
+   },
+   "area": {
+    "__float__": "4071.5040790523717"
+   },
+   "bending_section_modulus": {
+    "__float__": "36643.53671147135"
+   },
+   "beta_sigma_b": {
+    "__float__": "1.9883123485437368"
+   },
+   "beta_sigma_zd": {
+    "__float__": "2.143211693830798"
+   },
+   "beta_tau": {
+    "__float__": "1.4579193117056128"
+   },
+   "d_large": {
+    "__float__": "79.0"
+   },
+   "d_small": {
+    "__float__": "72.0"
+   },
+   "diameter": {
+    "__float__": "72.0"
+   },
+   "gamaF_b": {
+    "__float__": "1.1"
+   },
+   "gamaF_tau": {
+    "__float__": "1.0"
+   },
+   "gamaF_zd": {
+    "__float__": "1.1"
+   },
+   "is_junction": true,
+   "n_sigma_b": {
+    "__float__": "1.1775181027138182"
+   },
+   "n_sigma_zd": {
+    "__float__": "1.1775181027138182"
+   },
+   "n_tau": {
+    "__float__": "1.1184780258422358"
+   },
+   "position": {
+    "__float__": "242.0"
+   },
+   "psi_b_sigma_K": {
+    "__float__": "0.1108420541607272"
+   },
+   "psi_tau_t_K": {
+    "__float__": "0.09062727764282628"
+   },
+   "psi_zd_sigma_K": {
+    "__float__": "0.09493386326226792"
+   },
+   "r": {
+    "__float__": "1.6"
+   },
+   "sigma_B_d": {
+    "__float__": "572.7874592108445"
+   },
+   "sigma_S_d": {
+    "__float__": "373.55159727761924"
+   },
+   "sigma_bADK": {
+    "__float__": "np.float64(114.6476712984346)"
+   },
+   "sigma_bFK": {
+    "__float__": "493.0881084064574"
+   },
+   "sigma_bWK": {
+    "__float__": "114.30776920739008"
+   },
+   "sigma_bWK_dB": {
+    "__float__": "286.39372960542227"
+   },
+   "sigma_zdADK": {
+    "__float__": "109.74290382199165"
+   },
+   "sigma_zdFK": {
+    "__float__": "410.90675700538117"
+   },
+   "sigma_zdWK": {
+    "__float__": "99.32458599655047"
+   },
+   "sigma_zdWK_dB": {
+    "__float__": "229.11498368433783"
+   },
+   "stress_at_position": {
+    "sigma_ba": {
+     "__float__": "np.float64(7.10340325057487)"
+    },
+    "sigma_bm": {
+     "__float__": "0.0"
+    },
+    "sigma_bmax": {
+     "__float__": "np.float64(7.10340325057487)"
+    },
+    "sigma_mv": {
+     "__float__": "-0.1899986444547806"
+    },
+    "sigma_zda": {
+     "__float__": "0.1899986444547806"
+    },
+    "sigma_zdm": {
+     "__float__": "-0.1899986444547806"
+    },
+    "sigma_zdmax": {
+     "__float__": "-0.3799972889095612"
+    },
+    "tau_mv": {
+     "__float__": "0.0"
+    },
+    "tau_ta": {
+     "__float__": "0.0"
+    },
+    "tau_tm": {
+     "__float__": "0.0"
+    },
+    "tau_tmax": {
+     "__float__": "0.0"
+    }
+   },
+   "surface_roughness": {
+    "__float__": "25.0"
+   },
+   "t": {
+    "__float__": "3.8"
+   },
+   "tau_tADK": {
+    "__float__": "0.0"
+   },
+   "tau_tFK": {
+    "__float__": "258.8041382933378"
+   },
+   "tau_tWK": {
+    "__float__": "95.19323266592733"
+   },
+   "tau_tWK_dB": {
+    "__float__": "171.83623776325337"
+   },
+   "torsion_section_modulus": {
+    "__float__": "73287.0734229427"
+   }
+  },
+  "undercut_4": {
+   "G_prime_sigma_b": {
+    "__float__": "1.5985066396254781"
+   },
+   "G_prime_sigma_zd": {
+    "__float__": "1.5985066396254781"
+   },
+   "G_prime_tau": {
+    "__float__": "0.7187499999999999"
+   },
+   "K1_d_eff_sigma_B": {
+    "__float__": "0.8182677988726351"
+   },
+   "K1_d_eff_sigma_S": {
+    "__float__": "0.7623501985257536"
+   },
+   "K2F_b": {
+    "__float__": "1.2"
+   },
+   "K2F_tau": {
+    "__float__": "1.2"
+   },
+   "K2F_zd": {
+    "__float__": "1.0"
+   },
+   "K2_d_b": {
+    "__float__": "0.8508817198903246"
+   },
+   "K2_d_tau": {
+    "__float__": "0.8508817198903246"
+   },
+   "K2_d_zd": {
+    "__float__": "1.0"
+   },
+   "KF_sigma": {
+    "__float__": "0.8594623353995502"
+   },
+   "KF_tau": {
+    "__float__": "0.9191908428547413"
+   },
+   "KV": {
+    "__float__": "1.0"
+   },
+   "K_sigma_b": {
+    "__float__": "2.570330468055835"
+   },
+   "K_sigma_zd": {
+    "__float__": "2.3890425070941994"
+   },
+   "K_tau": {
+    "__float__": "1.8500785205827652"
+   },
+   "SB": {
+    "__float__": "inf"
+   },
+   "SF": {
+    "__float__": "421.52836985801645"
+   },
+   "alpha_sigma_b": {
+    "__float__": "2.4097534243172327"
+   },
+   "alpha_sigma_zd": {
+    "__float__": "2.6187469786790314"
+   },
+   "alpha_tau": {
+    "__float__": "1.67703937644105"
+   },
+   "area": {
+    "__float__": "4901.669937763475"
+   },
+   "bending_section_modulus": {
+    "__float__": "48403.99063541431"
+   },
+   "beta_sigma_b": {
+    "__float__": "2.0479126308549764"
+   },
+   "beta_sigma_zd": {
+    "__float__": "2.225524387902721"
+   },
+   "beta_tau": {
+    "__float__": "1.4993941210228128"
+   },
+   "d_large": {
+    "__float__": "79.0"
+   },
+   "d_small": {
+    "__float__": "70.0"
+   },
+   "diameter": {
+    "__float__": "79.0"
+   },
+   "gamaF_b": {
+    "__float__": "1.1"
+   },
+   "gamaF_tau": {
+    "__float__": "1.0"
+   },
+   "gamaF_zd": {
+    "__float__": "1.1"
+   },
+   "is_junction": true,
+   "n_sigma_b": {
+    "__float__": "1.1766876125526862"
+   },
+   "n_sigma_zd": {
+    "__float__": "1.1766876125526862"
+   },
+   "n_tau": {
+    "__float__": "1.1184780258422358"
+   },
+   "position": {
+    "__float__": "299.57"
+   },
+   "psi_b_sigma_K": {
+    "__float__": "0.10774327340082325"
+   },
+   "psi_tau_t_K": {
+    "__float__": "0.08823121884310493"
+   },
+   "psi_zd_sigma_K": {
+    "__float__": "0.09136414635706916"
+   },
+   "r": {
+    "__float__": "1.6"
+   },
+   "sigma_B_d": {
+    "__float__": "572.7874592108445"
+   },
+   "sigma_S_d": {
+    "__float__": "373.55159727761924"
+   },
+   "sigma_bADK": {
+    "__float__": "np.float64(130.8108163885062)"
+   },
+   "sigma_bFK": {
+    "__float__": "493.0881084064574"
+   },
+   "sigma_bWK": {
+    "__float__": "111.42292135767538"
+   },
+   "sigma_bWK_dB": {
+    "__float__": "286.39372960542227"
+   },
+   "sigma_zdADK": {
+    "__float__": "105.5455058291274"
+   },
+   "sigma_zdFK": {
+    "__float__": "410.90675700538117"
+   },
+   "sigma_zdWK": {
+    "__float__": "95.90243078722412"
+   },
+   "sigma_zdWK_dB": {
+    "__float__": "229.11498368433783"
+   },
+   "stress_at_position": {
+    "sigma_ba": {
+     "__float__": "np.float64(0.114726692962321)"
+    },
+    "sigma_bm": {
+     "__float__": "0.0"
+    },
+    "sigma_bmax": {
+     "__float__": "np.float64(0.114726692962321)"
+    },
+    "sigma_mv": {
+     "__float__": "-0.1578197360765234"
+    },
+    "sigma_zda": {
+     "__float__": "0.1578197360765234"
+    },
+    "sigma_zdm": {
+     "__float__": "-0.1578197360765234"
+    },
+    "sigma_zdmax": {
+     "__float__": "-0.3156394721530468"
+    },
+    "tau_mv": {
+     "__float__": "0.0"
+    },
+    "tau_ta": {
+     "__float__": "0.0"
+    },
+    "tau_tm": {
+     "__float__": "0.0"
+    },
+    "tau_tmax": {
+     "__float__": "0.0"
+    }
+   },
+   "surface_roughness": {
+    "__float__": "25.0"
+   },
+   "t": {
+    "__float__": "4.8"
+   },
+   "tau_tADK": {
+    "__float__": "0.0"
+   },
+   "tau_tFK": {
+    "__float__": "258.8041382933378"
+   },
+   "tau_tWK": {
+    "__float__": "92.88051066563696"
+   },
+   "tau_tWK_dB": {
+    "__float__": "171.83623776325337"
+   },
+   "torsion_section_modulus": {
+    "__float__": "96807.98127082862"
+   }
+  }
+ },
+ "scenario": "S0_default_shaft_key",
+ "torque_func_samples": [
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "47.01641061452502",
+  "154.66064944134024",
+  "262.3048882681564",
+  "369.9491270949716",
+  "477.5933659217877",
+  "585.237604748603",
+  "692.8818435754181",
+  "800.5260824022342",
+  "908.1703212290504",
+  "1015.8145600558667",
+  "1123.4587988826818",
+  "1231.1030377094971",
+  "927.2056832831975",
+  "1010.0089439192092",
+  "1092.812204555221",
+  "1175.6154651912334",
+  "1258.418725827245",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0",
+  "0.0"
+ ],
+ "total_length": "322.82"
+}

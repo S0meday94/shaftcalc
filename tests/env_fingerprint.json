@@ -1,0 +1,32 @@
+{
+  "python": "3.12.3",
+  "baseline_python": "3.12.3",
+  "pins": {
+    "fastapi": "0.141.1",
+    "starlette": "1.6.0",
+    "uvicorn": "0.52.1",
+    "pydantic": "2.13.4",
+    "pydantic_core": "2.46.4",
+    "anyio": "4.13.0",
+    "numpy": "2.3.5",
+    "scipy": "1.18.0",
+    "gmsh": "5.0.0",
+    "pytest": "9.2.0",
+    "httpx": "0.25.2"
+  },
+  "installed": {
+    "anyio": "4.13.0",
+    "fastapi": "0.141.1",
+    "gmsh": "5.0.0",
+    "httpx": "0.25.2",
+    "numpy": "2.3.5",
+    "pydantic": "2.13.4",
+    "pydantic_core": "2.46.4",
+    "pytest": "9.2.0",
+    "scipy": "1.18.0",
+    "starlette": "1.6.0",
+    "uvicorn": "0.52.1"
+  },
+  "absent": [],
+  "sha256": "742739d2a4aa4334eb1537d227f865cd37eb7da4914968880927b539ca594321"
+}

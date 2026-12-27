@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DIN743 轴校核 · Web</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app" v-cloak>
+
+  <header class="topbar">
+    <div class="brand">
+      <b>DIN743 轴校核</b>
+      <span class="tag" v-if="meta.version">API {{ meta.version }}</span>
+      <span class="tag" :class="ok ? 'ok' : 'bad'">{{ ok ? '已连接' : '未连接' }}</span>
+    </div>
+    <div class="actions">
+      <button class="btn primary" :class="{ needs: dirty }" :disabled="loading" @click="calculate()">
+        {{ loading ? '计算中…' : (dirty ? '计算（有改动）' : '计算') }}</button>
+      <button class="btn" @click="loadSample">载入示例</button>
+      <button class="btn" @click="exportDraft" title="把当前输入导出为 JSON">导出</button>
+      <label class="btn" title="从 JSON 导入工况">导入
+        <input type="file" accept=".json,application/json" style="display:none" @change="importDraft"></label>
+      <button class="btn ghost" @click="clearDraft" title="清除浏览器本地草稿">⌫</button>
+      <button class="btn ghost" @click="toggleTheme" :title="'切换明暗'">{{ theme === 'dark' ? '☾' : '☀' }}</button>
+    </div>
+  </header>
+
+  <p class="err" v-if="error">❌ {{ error }}</p>
+  <!-- 手动模式下最危险的失误：拿旧结果当新结果看。改过参数就必须显式提醒。 -->
+  <p class="warnbar" v-if="dirty">⚠️ 参数已修改，尚未重算 —— 以下仍是<b>上一次</b>计算的结果。点右上角「计算」更新。</p>
+  <ul class="warn" v-if="warnings.length">
+    <li v-for="(w, i) in warnings" :key="i">⚠️ <span v-html="mdBold(w)"></span></li>
+  </ul>
+  <!-- 结果不完整（SC-005 / P0-05）：partial 结果显著标注，不得当成正式结果看 -->
+  <div class="err partialbar" v-if="result && result.calculation_status === 'partial'">
+    <div>⚠️ 结果不完整（partial）：以下计算阶段失败，本次结果<b>不可当作正式结果</b>使用。</div>
+    <ul>
+      <li v-for="(d, i) in partialErrors" :key="i">❌
+        <b>{{ d.stage }}</b>［{{ d.code }}］{{ d.message }}
+      </li>
+    </ul>
+  </div>
+
+  <nav class="steps" aria-label="工作流步骤">
+    <button v-for="s in steps" :key="s.k" class="stepbtn"
+            :class="{ on: step === s.k, done: s.ok, pend: s.pend, bad: !s.ok && !s.pend }" @click="gotoStep(s.k)">
+      <span class="num">{{ s.k }}</span>
+      <span class="lab">{{ s.label }}</span>
+      <span class="st" v-if="!s.res">{{ s.ok ? '✔' : '!' }}</span>
+      <span class="cnt" v-if="s.badge">{{ s.badge }}</span>
+    </button>
+  </nav>
+
+  <main :class="{ resultmode: step >= 6 }">
+    <!-- ================= 输入 ================= -->
+    <aside class="panel form" v-show="step <= 5">
+      <div class="panelhead">
+        <h2>输入参数</h2>
+        <span class="hint">{{ fieldsFilled }}<template v-if="result && result.meta"> · 耗时 {{ result.meta.elapsed_ms }} ms</template></span>
+        <span class="hint pendinghint" v-if="!result">尚未计算 · 点「计算」</span>
+        <span class="hint dirtyhint" v-else-if="dirty">参数已修改，结果未更新 · 点「计算」重算</span>
+        <span class="hint" v-if="draftRestored">已恢复本地草稿 · 自动保存 {{ draftSavedAt }}</span>
+        <span class="hint" v-else-if="draftSavedAt">已保存草稿 {{ draftSavedAt }}</span>
+      </div>
+
+      <p class="hint stephint" v-if="stepHint">⚠ {{ stepHint }}</p>
+      <section class="phase" v-show="step === 1">
+      <details open>
+        <summary>工况</summary>
+        <div class="grid">
+          <div class="fld"><label for="f-material">材料</label>
+            <select id="f-material" v-model="form.shaft.material">
+              <option v-for="m in materials" :key="m.code" :value="m.code">{{ m.code }}</option>
+            </select></div>
+          <label>功率 kW<input type="number" step="0.1" v-model.number="form.shaft.power_kW"></label>
+          <label>转速 r/min<input type="number" step="0.1" v-model.number="form.shaft.speed_rpm"></label>
+          <div class="fld"><label for="f-direction">转向</label>
+            <select id="f-direction" v-model="form.shaft.direction">
+            <option>顺时针</option><option>逆时针</option></select></div>
+        </div>
+      </details>
+
+      </section>
+
+      <section class="phase" v-show="step === 2">
+      <details open>
+        <summary>轴段（自 DE 端起，mm）<button class="mini" @click="addSegment">＋</button></summary>
+        <div class="tscroll">
+        <table class="tbl">
+          <thead><tr><th>#</th><th>长度</th><th>直径</th><th>内径</th><th>d_eff</th><th>Rz</th><th></th></tr></thead>
+          <tbody>
+            <tr v-for="(s, i) in form.shaft.segments" :key="i">
+              <td class="dim">{{ i + 1 }}</td>
+              <td><input type="number" step="0.1" v-model.number="s.length"></td>
+              <td><input type="number" step="0.1" v-model.number="s.diameter"></td>
+              <td><input type="number" step="0.1" v-model.number="s.inner"></td>
+              <td><input type="number" step="0.1" v-model.number="s.deff"></td>
+              <td><input type="number" step="1" v-model.number="s.Rz"></td>
+              <td><button class="mini danger" @click="form.shaft.segments.splice(i,1)"
+                          :disabled="form.shaft.segments.length<=1">－</button></td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="dim small">总长 {{ totalLength.toFixed(2) }} mm</p>
+      </details>
+
+      <details open>
+        <summary>轴承</summary>
+        <div v-for="side in ['DE','NDE']" :key="side" class="sidebox">
+          <h4>{{ side }} 端</h4>
+          <div class="grid">
+            <div class="fld" v-for="f in bearingBase" :key="side + f.k">
+              <label :for="'f-' + side + '-' + f.k">{{ f.label }}</label>
+              <select v-if="f.options" :id="'f-' + side + '-' + f.k" v-model="form.bearings[side][f.k]">
+                <option v-for="o in f.options" :key="o">{{ o }}</option></select>
+              <input v-else :id="'f-' + side + '-' + f.k" type="number" :step="f.step || 0.01" v-model.number="form.bearings[side][f.k]">
+            </div>
+          </div>
+          <!-- 高级参数：系数/安装方式平时不用改，单独起一小节（小分栏不折叠，始终展开） -->
+          <details class="sub" open>
+            <summary>高级参数（系数 / 安装方式）</summary>
+            <div class="grid">
+              <div class="fld" v-for="f in bearingAdv" :key="side + 'adv-' + f.k">
+                <label :for="'f-' + side + '-adv-' + f.k">{{ f.label }}</label>
+                <select v-if="f.options" :id="'f-' + side + '-adv-' + f.k" v-model="form.bearings[side][f.k]">
+                  <option v-for="o in f.options" :key="o">{{ o }}</option></select>
+                <input v-else :id="'f-' + side + '-adv-' + f.k" type="number" :step="f.step || 0.01" v-model.number="form.bearings[side][f.k]">
+              </div>
+            </div>
+          </details>
+        </div>
+      </details>
+
+      <div class="pv" v-if="previewShaft">
+        <div class="pvhead">轴系示意（按当前输入实时画；第 1 段起自 DE 端）</div>
+        <div class="pvsvg" v-html="previewShaft"></div>
+      </div>
+      </section>
+
+      <section class="phase" v-show="step === 3">
+      <details open>
+        <summary>齿轮<button class="mini" @click="addGear">＋</button></summary>
+        <div v-for="(g, i) in form.gears" :key="i" class="sidebox">
+          <div class="rowhead"><b>{{ g.name || ('齿轮' + (i+1)) }}</b>
+            <button class="mini danger" @click="form.gears.splice(i,1)" :disabled="form.gears.length<=1">－</button></div>
+          <div class="grid">
+            <div class="fld" v-for="f in gearFields" :key="f.k">
+              <label :for="'g' + i + '-' + f.k">{{ f.label }}</label>
+              <select v-if="f.options" :id="'g' + i + '-' + f.k" v-model="g[f.k]">
+                <option v-for="o in f.options" :key="o">{{ o }}</option></select>
+              <!-- name 是文本字段（gearFields 里 text:true）—— 原来一律渲染成 type=number，
+                   浏览器里根本打不进去「齿轮2」（2026-12-27 端到端测试抓出来的） -->
+              <input v-else-if="f.text" :id="'g' + i + '-' + f.k" type="text" v-model="g[f.k]">
+              <input v-else :id="'g' + i + '-' + f.k" type="number" :step="f.step || 0.01" v-model.number="g[f.k]">
+            </div>
+          </div>
+        </div>
+        <p class="dim small"><b>功率角色</b>：<b>自动</b> = 现状口径（合并后位置最左的元件算输入）；
+          选<b>输入</b>／<b>输出</b> 则由您指定（整根轴按显式角色算，未指定的按输出）。
+          只有一个输出元件时齿轮「功率 kW」不参与分配 —— 多输出时才按各自功率归一化分配。</p>
+      </details>
+
+      <details open>
+        <summary>外部载荷<button class="mini" @click="addExtLoad">＋</button></summary>
+        <div class="tscroll" v-if="form.ext_loads.length">
+        <table class="tbl">
+          <thead><tr><th>类型</th><th>位置 mm</th><th>大小</th><th>名称</th><th></th></tr></thead>
+          <tbody>
+            <tr v-for="(l, i) in form.ext_loads" :key="i">
+              <td><select v-model="l.type">
+                <option value="radial">径向力 N</option><option value="axial">轴向力 N</option>
+                <option value="moment">弯矩 N·m</option></select></td>
+              <td><input type="number" step="0.1" v-model.number="l.position" :disabled="l.type==='axial'"></td>
+              <td><input type="number" step="1" v-model.number="l.magnitude"></td>
+              <td><input type="text" v-model="l.name" placeholder="自动"></td>
+              <td><button class="mini danger" @click="form.ext_loads.splice(i,1)">－</button></td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+        <div class="empty" v-else>
+          <p>还没有外部载荷。多数工况只靠齿轮传力就够了；需要额外叠加径向力 / 轴向力 / 弯矩时再加。</p>
+          <button class="btn" @click="addExtLoad">＋ 添加外部载荷</button>
+        </div>
+      </details>
+
+      <div class="pv" v-if="previewReactions">
+        <div class="pvhead">支反力与齿轮分力（来自最近一次计算）</div>
+        <div class="pvrow"><span v-for="x in previewReactions" :key="x.label">
+          <b>{{ x.label }}</b> {{ x.v }} <em>{{ x.u }}</em></span></div>
+      </div>
+      </section>
+
+      <section class="phase" v-show="step === 4">
+      <details open>
+        <summary>连接元件（键 / 花键 / 过盈）</summary>
+        <p class="dim small"><b>只有这里声明了的连接才做缺口校核</b>；不声明 = 不校核（不设默认平键）。
+          位置填元件座中心，键起/止 = 中心 ∓ 长度/2；「关联元件」仅作标注，不参与计算。
+          「功率角色」同齿轮口径：自动 / 输入 / 输出（键带落在齿轮带内 = 同一处传递，两者角色须一致）。</p>
+        <div class="tscroll">
+        <table class="rows">
+          <thead><tr><th>类型</th><th>中心位置 mm</th><th>长度 mm</th><th>关联元件</th><th>名称</th><th>功率角色</th><th></th></tr></thead>
+          <tbody>
+            <template v-for="(c, i) in form.notch.connections" :key="i">
+              <tr>
+                <td><select v-model="c.type">
+                  <option value="none">—（不校核）</option>
+                  <option value="parallel_key">平键</option>
+                  <option value="splined">花键</option>
+                  <option value="interference">过盈（暂不支持）</option>
+                </select></td>
+                <td><input type="number" step="0.1" v-model.number="c.position"></td>
+                <td><input type="number" step="0.1" v-model.number="c.length"></td>
+                <td><select v-model="c.attached_to"><option value="">—</option>
+                  <option v-for="g in form.gears" :key="g.name" :value="g.name">{{ g.name }}</option>
+                </select></td>
+                <td><input type="text" v-model="c.name" placeholder="自动"></td>
+                <td><select v-model="c.role"><option>自动</option><option>输入</option><option>输出</option></select></td>
+                <td><button class="mini danger" @click="form.notch.connections.splice(i,1)">－</button></td>
+              </tr>
+              <tr v-if="c.type === 'splined'">
+                <td colspan="7" class="dim small">花键参数：
+                  小径 dBK <input type="number" step="0.1" v-model.number="c.dBK" style="width:5rem">
+                  齿数 z <input type="number" step="1" v-model.number="c.z" style="width:4rem">
+                  齿宽 b <input type="number" step="0.1" v-model.number="c.b" style="width:5rem">
+                  <img class="notchfig-inline" src="img/splined_key.png" alt="花键截面示意：d_BK 小径 / D 外径" loading="lazy">
+                  <span class="dim small">（d<sub>BK</sub> = 小径，D = 外径）</span></td>
+              </tr>
+            </template>
+          </tbody>
+        </table>
+        </div>
+        <p v-if="!form.notch.connections.length" class="dim small">
+          未声明任何连接 → 不产生连接类校核截面，扭矩图按"无键"处理（扭矩 = 0）。</p>
+        <button class="mini" @click="addConnection()">＋ 添加连接</button>
+      </details>
+
+      <details open>
+        <summary>缺口 / 应力集中</summary>
+        <div class="grid">
+          <div class="fld" v-for="f in notchFields" :key="f.k">
+            <label :for="'n-' + f.k">{{ f.label }}</label>
+            <select v-if="f.options" :id="'n-' + f.k" v-model="form.notch[f.k]">
+              <option v-for="o in f.options" :key="o">{{ o }}</option></select>
+            <input v-else :id="'n-' + f.k" type="number" :step="f.step || 0.1" v-model.number="form.notch[f.k]">
+          </div>
+        </div>
+
+        <div class="notchfigs">
+          <figure>
+            <a href="img/U_notch.png" target="_blank" rel="noopener" title="点击查看原图"><img src="img/U_notch.png" alt="U 形环槽示意：D 轴径 / d 槽底径 / t 槽深 / r 槽底圆角" loading="lazy"></a>
+            <figcaption><b>U 形环槽</b>：<code>t</code> 槽深、<code>r</code> 槽底圆角（D 轴径 / d 槽底径）</figcaption>
+          </figure>
+          <figure>
+            <a href="img/v_notch.png" target="_blank" rel="noopener" title="点击查看原图"><img src="img/v_notch.png" alt="V 形缺口示意（60°）：D / d / r / t" loading="lazy"></a>
+            <figcaption><b>V 形缺口 60°</b>：<code>t</code> 深度、<code>r</code> 槽底圆角</figcaption>
+          </figure>
+          <figure>
+            <a href="img/rect_notch.png" target="_blank" rel="noopener" title="点击查看原图"><img src="img/rect_notch.png" alt="矩形缺口示意：D / d / t 深度 / m 宽度 / r 圆角" loading="lazy"></a>
+            <figcaption><b>矩形缺口</b>：<code>t</code> 深度、<code>m</code> 宽度、<code>r</code> 圆角</figcaption>
+          </figure>
+          <figure>
+            <a href="img/transverse_hole.png" target="_blank" rel="noopener" title="点击查看原图"><img src="img/transverse_hole.png" alt="横向销孔示意：孔径 2r，受弯 Mb / 扭转 Mt" loading="lazy"></a>
+            <figcaption><b>横向销孔</b>：孔径 <code>2r</code>（字段填 <code>r</code> = 半径），受弯 Mb / 扭转 Mt</figcaption>
+          </figure>
+        </div>
+        <p class="dim small">示意图只标注几何定义，符号与上方输入框同名；退刀槽 / 台阶圆角按 DIN 509 口径（见「退刀槽标准」）。</p>
+      </details>
+
+      <div class="pv" v-if="previewSections.length">
+        <div class="pvhead">按声明将生成的校核截面（位置 = 中心 ∓ 长度/2）</div>
+        <div class="pvrow"><span v-for="(x, i) in previewSections" :key="i">
+          <b>{{ x.label }}</b> {{ x.pos }}</span></div>
+        <p class="dim small">退刀槽 / U 型 / V 型 / 矩形缺口 / 横孔等截面来自「缺口 / 应力集中」参数与疲劳校核，见结果页。</p>
+      </div>
+      </section>
+
+      <section class="phase" v-show="step === 5">
+      <details open>
+        <summary>应力类型与系数</summary>
+        <div class="grid">
+          <div class="fld" v-for="f in stressFields" :key="f.k">
+            <label :for="'st-' + f.k">{{ f.label }}</label>
+            <select v-if="f.options" :id="'st-' + f.k" v-model="form.stress_types[f.k]">
+              <option v-for="o in f.options" :key="o">{{ o }}</option></select>
+            <input v-else :id="'st-' + f.k" type="number" step="0.01" v-model.number="form.stress_types[f.k]">
+          </div>
+        </div>
+
+        <div class="notchfigs ratiofigs">
+          <figure>
+            <a href="img/stress_ratio.png" target="_blank" rel="noopener" title="点击查看原图"><img src="img/stress_ratio.png" alt="应力比 R 定义表：R=σu/σo，σm=σo(1+R)/2，σa=σo(1−R)/2；纯交变 R=−1、脉动 R=0、静载 R=1" loading="lazy"></a>
+            <figcaption><b>应力比 R = σ<sub>u</sub>/σ<sub>o</sub></b>：σ<sub>m</sub> = σ<sub>o</sub>(1+R)/2，σ<sub>a</sub> = σ<sub>o</sub>(1−R)/2 —— <b>交变</b> R=−1、<b>脉动</b> R=0、<b>常量</b> R=1</figcaption>
+          </figure>
+          <figure>
+            <a href="img/stress_ratio2.png" target="_blank" rel="noopener" title="点击查看原图"><img src="img/stress_ratio2.png" alt="σ-t 波形：σm=(σmax+σmin)/2，σa=(σmax−σmin)/2，Range 为峰谷差" loading="lazy"></a>
+            <figcaption><b>σ–t 波形</b>：σ<sub>m</sub> = (σ<sub>max</sub>+σ<sub>min</sub>)/2，σ<sub>a</sub> = (σ<sub>max</sub>−σ<sub>min</sub>)/2</figcaption>
+          </figure>
+        </div>
+        <p class="dim small">下拉里的三个选项就是 R 的三种特例：<b>常量</b>（静载，R=1）、<b>脉动</b>（0→σ<sub>max</sub>，R=0）、<b>交变</b>（±σ<sub>a</sub>，R=−1）。旋转轴惯例：弯曲/剪切 R=−1，扭转与拉压 R=0（或 0…1）。Kzd / Kt / Kb 是各自应力的修正系数。</p>
+      </details>
+      <div class="pv" v-if="previewCheck">
+        <div class="pvhead">校核结论（来自最近一次计算）</div>
+        <div class="pvrow">
+          <span><b>材料</b> {{ previewCheck.material }}</span>
+          <span><b>额定扭矩</b> {{ previewCheck.torque }} N·m</span>
+          <span><b>最小安全系数</b> {{ previewCheck.sf }} {{ previewCheck.sfAt }}</span>
+          <span :class="previewCheck.pass ? 'sfok' : 'sfbad'">
+            <b>{{ previewCheck.pass ? '✔ 达标' : '✖ 不达标' }}</b>（判据 SF ≥ {{ previewCheck.limit }}）</span>
+        </div>
+      </div>
+      </section>
+
+      <div class="wizfoot">
+        <button class="btn" :disabled="step <= 1" @click="prevStep">‹ 上一步</button>
+        <button class="btn primary" :disabled="loading" @click="calculate()">{{ loading ? '计算中…' : '计算' }}</button>
+        <button class="btn" :disabled="step >= steps.length" @click="nextStep">下一步 ›</button>
+      </div>
+    </aside>
+
+    <!-- ================= 输出 ================= -->
+    <section class="out">
+      <div class="panel summary" v-if="summary" :class="{ open: summaryOpen }">
+        <!-- 手机端：整条折成底部抽屉，这行是抽屉把手（桌面端 CSS 隐藏） -->
+        <button type="button" class="sumtoggle" :aria-expanded="summaryOpen ? 'true' : 'false'"
+                @click="summaryOpen = !summaryOpen">
+          <span class="st-sf" :class="{ sfbad: summary.unsafe }">SF {{ summary.sf }}</span>
+          <span class="st-at">{{ summary.sfAt }}</span>
+          <span class="st-t">T {{ summary.torque }} N·m</span>
+          <span class="st-chev">{{ summaryOpen ? '▾' : '▴' }}</span>
+        </button>
+        <div class="sumcells">
+          <div class="cell"><span class="lbl">额定扭矩</span><span class="val">{{ summary.torque }}</span><span class="unit">N·m</span></div>
+          <div class="cell"><span class="lbl">最小安全系数</span><span class="val" :class="{ sfbad: summary.unsafe }">{{ summary.sf }}</span><span class="unit">{{ summary.sfAt }}</span></div>
+          <div class="cell"><span class="lbl">校核截面</span><span class="val">{{ summary.count }}</span></div>
+          <div class="cell"><span class="lbl">提示</span><span class="val">{{ summary.notes }}</span></div>
+          <div class="cell"><span class="lbl">耗时</span><span class="val">{{ summary.ms }}</span><span class="unit">ms</span></div>
+        </div>
+      </div>
+
+
+      <!-- ---------- 概览 ---------- -->
+      <template v-if="step === 6">
+      <div class="panel">
+        <div class="panelhead"><h2>关键结果</h2>
+          <span class="hint" v-if="result">齿轮 {{ result.meta.gears }} · 外载 {{ result.meta.ext_loads }} · 安全系数 {{ result.meta.safety_factor_count }}</span></div>
+        <div class="kv" v-if="result">
+          <div class="cell" v-for="r in keyResults" :key="r.k">
+            <span class="lbl">{{ r.label }}</span><span class="val">{{ r.v }}</span>
+            <span class="unit" v-if="r.unit">{{ r.unit }}</span></div>
+        </div>
+        <p class="dim" v-else>尚未计算 —— 点顶部「计算」。</p>
+      </div>
+
+      <div class="panel">
+        <div class="panelhead"><h2>弯矩图</h2><span class="hint">曲线单位 N·m，虚线为特征位置；峰值以表格标量为准（曲线为保峰降采样）</span></div>
+        <div class="chart" ref="cBending"></div>
+      </div>
+
+      <div class="panel halfpair">
+        <div>
+          <div class="panelhead"><h2>挠度曲线</h2><span class="hint">μm</span></div>
+          <div class="chart" ref="cDeflection"></div>
+        </div>
+        <div>
+          <div class="panelhead"><h2>扭矩图</h2><span class="hint">N·m</span></div>
+          <div class="chart" ref="cTorque"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panelhead"><h2>危险截面（按 |σ_mv| 排序）</h2>
+          <span class="hint" v-if="stressMax">全轴 {{ stressMax.point_count }} 个位置点</span></div>
+        <div class="tscroll" v-if="stressRows.length">
+        <table class="tbl outtbl">
+          <thead><tr><th>位置 mm</th><th>直径 mm</th><th>σ_mv MPa</th><th>τ_mv MPa</th><th>M 总 N·m</th><th>T N·m</th></tr></thead>
+          <tbody><tr v-for="(r, i) in stressRows" :key="i">
+            <td>{{ r.position }}</td><td>{{ r.diameter }}</td><td>{{ r.sigma_mv }}</td>
+            <td>{{ r.tau_mv }}</td><td>{{ r.bending_moment_total }}</td><td>{{ r.torque }}</td>
+          </tr></tbody>
+        </table>
+        </div>
+        <p class="dim" v-else>无</p>
+      </div>
+      </template>
+
+      <!-- ---------- 轴图 ---------- -->
+      <template v-if="step === 7">
+      <div class="panel">
+        <div class="panelhead"><h2>轴结构示意图</h2>
+          <span class="hint">滚轮缩放 · 按住左键拖动 · 双击重置</span></div>
+        <div class="shaftctl">
+          <label class="rangewrap">缩放
+            <input type="range" min="0.1" max="3" step="0.01"
+                   :value="shaftView.scale_factor" @input="shaftSetScale"></label>
+          <span class="hint mono">×{{ shaftView.scale_factor.toFixed(2) }}</span>
+          <button class="mini" @click="shaftFit">适应</button>
+          <button class="mini" @click="shaftReset">重置</button>
+          <span class="hint" v-if="shaftMeta">
+            {{ shaftMeta.counts.segments }} 段 · {{ shaftMeta.counts.bearings }} 轴承 ·
+            齿轮 {{ shaftMeta.counts.gear }} · 载荷标记 {{ shaftMeta.counts.loads }} ·
+            轴长 {{ shaftMeta.total_length }} mm</span>
+        </div>
+        <div class="shafthost" ref="shaftHost" :class="{ grabbing: dragging }"
+             @wheel.prevent="shaftWheel" @mousedown="shaftDown" @mousemove="shaftMove"
+             @mouseup="shaftUp" @mouseleave="shaftUp" @dblclick="shaftReset"
+             v-html="shaftSvgHtml"></div>
+        <p class="dim small">标注与桌面版同口径：段号在轴上方、段长尺寸线在轴段上方、轴段交界坐标在轴下方；
+          轴承方块（黄，高 100mm）、齿轮方块（绿，直径 200mm，<b>以你输入的齿轮中点为中心</b>、宽 = 齿宽 b）均为桌面版固定绘制尺寸；
+          载荷标记：径向力（蓝，向下）/ 弯矩（紫，双箭头）/ 轴向力（橙，方向随正负，轴下方标注力值）。</p>
+      </div>
+      </template>
+
+      <!-- ---------- 疲劳系数（独立页） ---------- -->
+      <template v-if="step === 8">
+      <div class="panel">
+        <div class="panelhead"><h2>疲劳系数 · 位置清单</h2>
+          <span class="hint">点表头排序 · 点位置名看明细 · SF ≤ {{ SFLimit }} 标红 · ∞ = 该截面应力为零</span></div>
+        <div class="scroll" v-if="fatigueSorted.length">
+          <table class="tbl outtbl fslist">
+            <thead><tr>
+              <th v-for="c in fatigueCols" :key="c.k" class="sorth"
+                  :class="{ on: fatigueSort.key === c.k }" @click="fatigueSortBy(c.k)">
+                {{ c.label }}<span class="arrow" v-if="fatigueSort.key === c.k">{{ fatigueSort.dir > 0 ? '▲' : '▼' }}</span></th>
+            </tr></thead>
+            <tbody>
+              <tr v-for="r in fatigueSorted" :key="r.key" :class="{ sel: fatigueSel === r.key }">
+                <td><button class="linky" @click="fatigueSelect(r.key)">{{ r.label }}</button></td>
+                <td>{{ fmt(r.position, 2) }}</td>
+                <td>{{ fmt(r.diameter, 2) }}</td>
+                <td :class="sfCell(r)">{{ r.SF_display }}</td>
+                <td :class="sfCell(r, 'SB')">{{ r.SB_display }}</td>
+                <td class="dim">{{ r.type }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="dim" v-else>无</p>
+      </div>
+
+      <div class="panel" v-if="fatigueDetail">
+        <div class="panelhead">
+          <h2>{{ fatigueDetail.label }} <span class="dim small">{{ fatigueDetail.key }}</span></h2>
+          <span class="hint">位置 {{ fmt(fatigueDetail.position, 2) }} mm · 直径 {{ fmt(fatigueDetail.diameter, 2) }} mm ·
+            SF <b :class="fatigueDetail.unsafe ? 'sfbad' : 'sfinf'">{{ fatigueDetail.SF_display }}</b> ·
+            SB <b>{{ fatigueDetail.SB_display }}</b></span>
+        </div>
+        <div class="fgrid">
+          <div class="fcard" v-for="g in fatigueDetail.groups" :key="g.key">
+            <h4>{{ g.title }}</h4>
+            <div class="tscroll">
+            <table class="tbl fdetail">
+              <tbody>
+                <tr v-for="r in g.rows" :key="r.code">
+                  <td class="fname">{{ r.name }}<span class="fcode">{{ r.code }}</span></td>
+                  <td class="fval" :class="{ miss: r.missing }">{{ r.value }}</td>
+                  <td class="funit">{{ r.unit }}</td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
+          </div>
+        </div>
+        <p class="dim small">「—」= 该缺口类型的计算路径不产出此系数（桌面版此处显示 0.0000 —— Web 不改写成 0，避免把"未计算"当成真值）。</p>
+      </div>
+      </template>
+
+      <!-- ---------- 第 ⑨ 步：载荷谱（DIN 743-4 / Miner-extended） ---------- -->
+      <template v-if="step === 9">
+      <div class="panel">
+        <div class="panelhead"><h2>载荷谱校核 · DIN 743-4</h2>
+          <span class="hint">多工况分箱 → 等效损伤应力幅（Miner-extended）→ 无限/有限寿命判定</span></div>
+
+        <label class="spenable">
+          <input type="checkbox" v-model="form.spectrum.enabled">
+          <span>启用载荷谱校核（不勾选则本次不计算谱，结果与原单工况一致）</span>
+        </label>
+
+        <details class="sub" open>
+          <summary>1 · 分箱编制（载荷走比例口径：基准工况 = 1.0）</summary>
+          <!-- 分布型预设（仿 KISSsoft「定义载荷谱」）：两级联动下拉 → 一键生成分箱。
+               ⚠️ select 一律用 div.fld + label[for]，**不许包在 <label> 里**（style.css:59 记过这个坑）。 -->
+          <div class="grid spgrid">
+            <div class="fld"><label for="sp-dist-mode">分布类型（仿 KISSsoft）</label>
+              <select id="sp-dist-mode" v-model="dist_mode">
+                <option v-for="m in distModes" :key="m.key" :value="m.key" :disabled="!!m.todo">{{ m.label }}</option>
+              </select></div>
+            <div class="fld" v-if="distPOptions.length"><label for="sp-dist-p">p 值</label>
+              <select id="sp-dist-p" v-model="dist_p">
+                <option v-for="op in distPOptions" :key="op" :value="op">{{ op }}</option>
+              </select></div>
+          </div>
+          <div class="spbar">
+            <button class="btn mini" @click="applyDistPreset">按分布生成分箱</button>
+            <button class="btn mini" @click="applySpectrumPreset">按典型工况填 5 箱</button>
+            <button class="btn mini" @click="addBin()">＋ 添加分箱</button>
+            <button class="btn mini" @click="clearBins">清空分箱</button>
+            <span class="hint">已知幅值比就直接填 kT/kF；启动冲击箱务必单独成箱（qτ=8 使损伤对峰值极敏感）</span>
+          </div>
+          <p class="dim small" v-if="distHint">{{ distHint }}</p>
+          <div class="scroll">
+            <table class="tbl spectbl">
+              <thead><tr>
+                <th>#</th><th>工况类型</th><th>触发事件</th>
+                <th>kT 扭矩</th><th>kF 径向力</th><th>kFa 轴向力</th>
+                <th>转速 r/min</th><th>时间占比</th><th>事件占比</th>
+                <th>运行小时</th><th>事件数</th>
+                <th>弯循环</th><th>扭循环</th><th></th>
+              </tr></thead>
+              <tbody>
+                <tr v-for="(b, i) in form.spectrum.bins" :key="i">
+                  <td class="dim">{{ i + 1 }}</td>
+                  <td><input type="text" v-model="b.label" placeholder="满载启动峰值"></td>
+                  <td><input type="text" v-model="b.trigger" placeholder="每次启停"></td>
+                  <td><input type="number" step="0.05" v-model.number="b.k_torque"></td>
+                  <td><input type="number" step="0.05" v-model.number="b.k_force"></td>
+                  <td><input type="number" step="0.05" v-model.number="b.k_axial"></td>
+                  <td><input type="number" v-model.number="b.speed_rpm" placeholder="=基准"></td>
+                  <td><input type="number" step="0.01" v-model.number="b.time_share"></td>
+                  <td><input type="number" step="0.01" v-model.number="b.event_share"></td>
+                  <td><input type="number" v-model.number="b.hours" placeholder="自动"></td>
+                  <td><input type="number" v-model.number="b.events" placeholder="自动"></td>
+                  <td><input type="number" v-model.number="b.cycles_bending" placeholder="自动"></td>
+                  <td><input type="number" v-model.number="b.cycles_torsion" placeholder="自动"></td>
+                  <td><button class="btn mini" @click="removeBin(i)" title="删除该分箱">✕</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="dim small" v-if="!form.spectrum.bins.length">还没有分箱 —— 点「按典型工况填 5 箱」或「＋ 添加分箱」。</p>
+          <p class="dim small">弯曲循环 = 60·n·H·z（旋转轴 + 空间固定方向外力，每转 1 次）；扭转循环 = 事件数，**与转数无关**。
+            「运行小时/事件数/两个循环数」留空 = 由「转速 + 时间占比」「事件占比 + 总事件数」自动换算；填了就以你填的为准。</p>
+        </details>
+
+        <details class="sub" open>
+          <summary>2 · 全局参数（缺省值即文档推荐值）</summary>
+          <div class="grid spgrid">
+            <div class="fld"><label for="sp-hours">设计寿命总运行小时</label>
+              <input id="sp-hours" type="number" v-model.number="form.spectrum.total_hours"></div>
+            <div class="fld"><label for="sp-events">设计寿命总事件数</label>
+              <input id="sp-events" type="number" v-model.number="form.spectrum.total_events"></div>
+            <div class="fld"><label for="sp-z">每转循环数 z</label>
+              <input id="sp-z" type="number" step="0.5" v-model.number="form.spectrum.z_cycles_per_rev"></div>
+            <div class="fld"><label for="sp-qs">弯曲指数 qσ</label>
+              <input id="sp-qs" type="number" step="0.5" v-model.number="form.spectrum.q_sigma"></div>
+            <div class="fld"><label for="sp-qt">扭转指数 qτ</label>
+              <input id="sp-qt" type="number" step="0.5" v-model.number="form.spectrum.q_tau"></div>
+            <div class="fld"><label for="sp-nd">耐久极限 N_D</label>
+              <input id="sp-nd" type="number" v-model.number="form.spectrum.N_D"></div>
+            <div class="fld"><label for="sp-ns">强度域下限 N_S</label>
+              <input id="sp-ns" type="number" v-model.number="form.spectrum.N_S"></div>
+            <div class="fld"><label for="sp-dm">Miner 系数 D_M</label>
+              <input id="sp-dm" type="number" step="0.1" v-model.number="form.spectrum.D_M"></div>
+            <div class="fld"><label for="sp-dma">D_M 双档上限</label>
+              <input id="sp-dma" type="number" step="0.1" v-model.number="form.spectrum.D_M_alt"></div>
+            <div class="fld"><label for="sp-smin">最小安全系数 S_min</label>
+              <input id="sp-smin" type="number" step="0.05" v-model.number="form.spectrum.S_min"></div>
+          </div>
+          <p class="dim small">Σn_i ≥ N_D 时全部箱计入（含低于疲劳强度者）；否则只计入高于疲劳强度的箱 —— 不勾下面则自动判定。</p>
+          <label class="spenable"><input type="checkbox" v-model="form.spectrum.use_all_bins_force">
+            <span>强制全部箱计入（覆盖上面的自动判定）</span></label>
+        </details>
+      </div>
+
+      <!-- 结果 -->
+      <div class="panel" v-if="!spectrumResult">
+        <p class="dim" v-if="!result">尚未计算 —— 填好分箱后点右上角「计算」。</p>
+        <p class="dim" v-else>载荷谱未启用或没有分箱 —— 勾上「启用载荷谱校核」并加至少 1 个分箱后重算。</p>
+      </div>
+      <template v-else>
+        <div class="panel">
+          <div class="panelhead"><h2>谱校核结论</h2>
+            <span class="hint">{{ spectrumResult.meta.section_count }} 个截面 · {{ spectrumResult.meta.bin_count }} 个分箱 ·
+              谱层耗时 {{ spectrumResult.meta.elapsed_ms }} ms</span></div>
+          <div class="scroll">
+            <table class="tbl outtbl">
+              <thead><tr>
+                <th>截面</th><th>位置 mm</th><th>方向</th><th>v</th><th>KK（D_M={{ spectrumOpt.D_M }}）</th>
+                <th>等效幅</th><th>强度值</th><th>S</th><th>判定</th><th>N_L</th><th>寿命指标</th>
+              </tr></thead>
+              <tbody>
+                <tr v-for="r in spectrumRows" :key="r.id" :class="{ sfbad: r.warn }">
+                  <td>{{ r.label }}</td>
+                  <td>{{ fmt(r.position, 2) }}</td>
+                  <td>{{ r.direction }}</td>
+                  <td>{{ r.v }}</td>
+                  <td>{{ r.KK }}</td>
+                  <td>{{ r.a_eq }}</td>
+                  <td>{{ r.A_DK }}</td>
+                  <td><b>{{ r.S }}</b></td>
+                  <td>{{ r.domain }}</td>
+                  <td>{{ r.N_L }}</td>
+                  <td class="dim">{{ r.life }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="dim small">v = 谱形状；KK = 谱系数（D_M = {{ spectrumOpt.D_M }}）；S 为复合判定用的方向内安全系数
+            （S = 强度值/等效幅）；「判定」按 S ≥ S_min 给无限寿命，否则反推 N_L（10³~10⁶）。
+            Step 8 反推出的是 <b>S 正好降到 S_min 时</b>的循环数，不是 S = 1。</p>
+        </div>
+
+        <div class="panel">
+          <div class="panelhead"><h2>复合安全系数（DIN 743-1 准则）</h2>
+            <span class="hint">弯扭分别校核后合成取最不利 · S = 1/√((σ_zd,a/A_zdDK + σ_ba/A_bDK)² + (τ_ta/A_tDK)²)</span></div>
+          <div class="scroll">
+            <table class="tbl outtbl">
+              <thead><tr><th>截面</th><th>位置 mm</th><th>弯曲项</th><th>扭转项</th><th>拉压项</th>
+                <th>复合 S（D_M={{ spectrumOpt.D_M }}）</th><th>S（D_M={{ spectrumOpt.D_M_alt }}）</th><th>判定</th></tr></thead>
+              <tbody>
+                <tr v-for="c in spectrumCompositeRows" :key="c.key" :class="{ sfbad: c.unsafe }">
+                  <td>{{ c.label }}</td>
+                  <td>{{ fmt(c.position, 2) }}</td>
+                  <td class="dim">{{ c.term_b }}</td>
+                  <td class="dim">{{ c.term_tau }}</td>
+                  <td class="dim">{{ c.term_zd }}</td>
+                  <td><b>{{ c.S }}</b></td>
+                  <td class="dim">{{ c.S_alt }}</td>
+                  <td>{{ c.domain }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="dim small" v-if="spectrumLifeNotes.length">
+            <template v-for="(n, i) in spectrumLifeNotes" :key="i"><br>· {{ n }}</template>
+          </p>
+        </div>
+
+        <div class="panel">
+          <div class="panelhead"><h2>分箱回显（实际参与计算的量）</h2>
+            <span class="hint">比例 → 扭矩 → 应力 由既有链路逐箱算出；谱层只读，不改任何单工况结果</span></div>
+          <div class="scroll">
+            <table class="tbl outtbl">
+              <thead><tr><th>#</th><th>工况</th><th>触发</th><th>kT</th><th>扭矩 N·m</th><th>转速</th>
+                <th>运行小时</th><th>事件数</th><th>弯曲循环</th><th>扭转循环</th></tr></thead>
+              <tbody>
+                <tr v-for="b in spectrumBins" :key="b.index">
+                  <td class="dim">{{ b.index + 1 }}</td>
+                  <td>{{ b.label }}</td>
+                  <td class="dim">{{ b.trigger }}</td>
+                  <td>{{ b.k_torque }}</td>
+                  <td>{{ b.torque }}</td>
+                  <td>{{ b.speed }}</td>
+                  <td>{{ b.hours }}</td>
+                  <td>{{ b.events }}</td>
+                  <td>{{ b.cycles_b }}</td>
+                  <td>{{ b.cycles_t }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel" v-if="spectrumWarnings.length">
+          <div class="panelhead"><h2>谱层告警与假设检查</h2></div>
+          <ul class="warn">
+            <li v-for="(w, i) in spectrumWarnings" :key="i">⚠ <span v-html="mdBold(w)"></span></li>
+          </ul>
+        </div>
+      </template>
+      </template>
+      <!-- ---------- FEM 校核（独立标签页，不与 DIN 数值同页） ---------- -->
+      <template v-if="step === 10">
+        <div class="panel">
+          <div class="panelhead"><h2>FEM 校核 · 局部截面（gmsh + CalculiX）</h2>
+            <span class="hint">独立标签页：不修改、不混入 DIN 743 数值结果；标准法仍为签核口径</span></div>
+          <p class="hint">仅覆盖回转对称缺口：退刀槽/台阶圆角（DIN 509 口径总深度 t=step/2+t1、圆角 r，名义应力取净截面 d_notch）、U 形环槽 → 三工况（轴向 / 弯曲 / 扭转）Kt，
+            并给出每个工况的中截面应力云图与沿缺口轮廓分布。
+            平键/花键/横向销孔等非轴对称缺口仍用 DIN 743 标准公式（见下方「未做 FEM」列表）。
+            FEM 计算较重（每截面约 15–20 s，同参数命中缓存秒回），只在点按钮时执行。</p>
+          <div class="spbar">
+            <button class="btn primary" :disabled="femLoading" @click="runFem">
+              {{ femLoading ? 'FEM 计算中…' : '运行 FEM 校核' }}</button>
+            <span class="hint" v-if="fem && fem.elapsed_s">用时 {{ fem.elapsed_s }} s</span>
+            <span class="hint" v-if="femError">❌ {{ femError }}</span>
+          </div>
+          <!-- FEM 任务状态（SC-015 任务表 / SC-017）：运行中 · 排队 · 同时上限 + 最近一条任务 -->
+          <p class="hint femtasks" v-if="femTasks">
+            任务状态：运行 {{ femTasks.running }} · 排队 {{ femTasks.queued }} · 同时上限 {{ femTasks.max_running }}
+            <template v-if="femTasks.tasks && femTasks.tasks.length">
+              · 最近任务 <b>{{ femTasks.tasks[0].task_id }}</b>［{{ femTasks.tasks[0].state }}］
+              <span class="dim" v-if="femTasks.tasks[0].elapsed_s !== null && femTasks.tasks[0].elapsed_s !== undefined">用时 {{ femTasks.tasks[0].elapsed_s }} s</span>
+            </template>
+          </p>
+          <p class="dim small" v-if="fem && fem.meta">{{ fem.meta.model }} · {{ fem.meta.kt_def }} · {{ fem.meta.note }}</p>
+        </div>
+
+        <div class="panel" v-if="fem && femStale">
+          <p class="dim">参数已修改，下列 FEM 结果基于旧参数 —— 请重新点「运行 FEM 校核」。</p>
+        </div>
+
+        <template v-if="fem && fem.sections">
+          <div class="panel" v-for="s in fem.sections" :key="s.key">
+            <div class="panelhead">
+              <h3>{{ s.label }} @ {{ s.position }} mm</h3>
+              <span class="hint" v-if="s.mesh">d {{ s.d_large }}→{{ s.d_small }} · r {{ s.r }} · 网格 {{ s.mesh.nodes }} 节点 / {{ s.mesh.tets }} 单元</span>
+            </div>
+            <p class="err" v-if="s.error">❌ {{ s.error }}</p>
+            <div class="tscroll" v-if="!s.error">
+              <table class="tbl outtbl">
+                <thead><tr><th>工况</th><th>Kt (FEM)</th><th>α (DIN 743)</th><th>α / Kt</th></tr></thead>
+                <tbody>
+                  <tr v-for="row in femRows(s)" :key="row.k">
+                    <td>{{ row.label }}</td>
+                    <td><b>{{ row.kt }}</b></td>
+                    <td>{{ row.alpha }}</td>
+                    <td>{{ row.ratio }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div v-if="s.fields && s.fields.length">
+              <div v-for="fd in s.fields" :key="fd.case" style="margin-top:10px">
+                <div class="hint" style="margin-bottom:4px"><b>{{ fd.label }}</b> · 中截面云图 + 沿缺口轮廓分布（σ/σ_nom，净截面）</div>
+                <img :src="fd.image" style="max-width:100%;border-radius:6px" :alt="fd.case">
+              </div>
+            </div>
+            <img v-if="s.image" :src="s.image" style="max-width:100%;margin-top:10px;border-radius:6px" alt="Kt vs alpha">
+          </div>
+
+          <div class="panel" v-if="fem.skipped && fem.skipped.length">
+            <div class="panelhead"><h2>未做 FEM 的缺口（仍按 DIN 743 标准公式）</h2></div>
+            <ul class="pre">
+              <li v-for="(sk, i) in fem.skipped" :key="i"><b>{{ sk.key }}</b> — {{ sk.reason }}</li>
+            </ul>
+          </div>
+        </template>
+
+        <!-- ---------- 3D 整轴档（第二档） ---------- -->
+        <div class="panel">
+          <div class="panelhead"><h2>FEM 校核 · 3D 整轴（第二档）</h2>
+            <span class="hint">整轴半周 3D 模型（含全部退刀槽槽型），对称/反对称两工况叠加 → von Mises；不改 DIN 数值</span></div>
+          <p class="hint">载荷：齿轮切向力 F_t 沿 x + 轴向力 F_a 沿 z（对称工况）；齿轮径向力 F_r 沿 y + 轴向力偏心弯矩 M0=F_a·dm/2 + 扭矩（按扭矩图斜率，周向剪切面力，反对称工况）。
+            支撑：轴承带节点径向约束（u_r=0，*TRANSFORM TYPE=C）；DE 轴承带 u_z=0。仅实心轴；平键/花键/销孔未建模。整轴网格约 2 万节点，首算 ~20 s，同参数命中缓存秒回。</p>
+          <div class="spbar">
+            <button class="btn primary" :disabled="fem3dLoading" @click="runFem3d">
+              {{ fem3dLoading ? '3D 整轴计算中…' : '运行 3D 整轴 FEM' }}</button>
+            <span class="hint" v-if="fem3d && fem3d.elapsed_s">用时 {{ fem3d.elapsed_s }} s</span>
+            <span class="hint" v-if="fem3dError">❌ {{ fem3dError }}</span>
+          </div>
+          <p class="dim small" v-if="fem3d && fem3d.mesh">网格 {{ fem3d.mesh.nodes }} 节点 / {{ fem3d.mesh.tets }} 单元（lc_in {{ fem3d.mesh.lc_in }} · lc_bulk {{ fem3d.mesh.lc_bulk }} · {{ fem3d.mesh.layers }} 层）</p>
+        </div>
+        <div class="panel" v-if="fem3d && fem3dStale">
+          <p class="dim">参数已修改，下列 3D 整轴结果基于旧参数 —— 请重新点「运行 3D 整轴 FEM」。</p>
+        </div>
+        <template v-if="fem3d && fem3d.ok">
+          <div class="panel">
+            <div class="panelhead"><h3>缺口区最大 von Mises</h3>
+              <span class="hint">z {{ fem3d.max_vm.z }} mm · r {{ fem3d.max_vm.r }} mm</span></div>
+            <p><b>{{ fem3d.max_vm.value }}</b> MPa（全模型峰值 {{ fem3d.peak_any.value }} MPa @ z {{ fem3d.peak_any.z }} mm）</p>
+            <div class="tscroll">
+              <table class="tbl outtbl">
+                <thead><tr><th>截面</th><th>位置 mm</th><th>d_notch</th><th>3D σ_vm max (MPa)</th><th>梁名义 √(σ_b²+3τ²)</th><th>kt_equiv</th></tr></thead>
+                <tbody>
+                  <tr v-for="s in fem3d.sections" :key="s.key">
+                    <td>{{ s.key }}</td><td>{{ s.position }}</td><td>{{ s.d_notch }}</td>
+                    <td><b>{{ s.stress_max }}</b></td>
+                    <td>{{ s.beam_vm_nom }}</td>
+                    <td>{{ s.kt_equiv === null ? '—' : s.kt_equiv }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="dim small">{{ fem3d.meta.model }} · {{ fem3d.meta.loads }} · {{ fem3d.meta.kt_def }}</p>
+            <img v-if="fem3d.image3d" :src="fem3d.image3d" style="max-width:100%;margin-top:10px;border-radius:6px" alt="3D shaft deformed vm">
+            <div v-if="fem3d.scene" style="margin-top:10px">
+              <a :href="'api/fem3d/scene/' + fem3d.scene + '.html'" target="_blank" rel="noopener"
+                 style="display:inline-block;padding:6px 12px;border-radius:6px;background:#0ea5e9;color:#fff;text-decoration:none;font-size:13px">🧊 3D 交互查看（新标签）</a>
+            </div>
+            <img v-if="fem3d.image" :src="fem3d.image" style="max-width:100%;margin-top:10px;border-radius:6px" alt="3D shaft vm">
+          </div>
+          <div class="panel" v-if="fem3d.deflection">
+            <div class="panelhead"><h3>挠度变形（3D FEM 轴心线位移）</h3>
+              <span class="hint">sym 工况 → x 向（F_t 面内）、anti 工况 → y 向（F_r 面内）</span></div>
+            <p><b>{{ fem3d.deflection.max.value_um }}</b> {{ fem3d.deflection.unit }} 最大（z = {{ fem3d.deflection.max.z }} mm）·
+               梁模型参考 {{ fem3d.deflection.beam_max.value_um }} {{ fem3d.deflection.unit }}（z = {{ fem3d.deflection.beam_max.z }} mm）·
+               最大偏差 {{ fem3d.deflection.diff_max_um }} {{ fem3d.deflection.unit }}（{{ fem3d.deflection.diff_max_pct }}%）</p>
+            <img v-if="fem3d.deflection.image" :src="fem3d.deflection.image" style="max-width:100%;margin-top:10px;border-radius:6px" alt="3D shaft deflection">
+            <p class="dim small">{{ fem3d.meta.deflection }}</p>
+          </div>
+        </template>
+      </template>
+    </section>
+  </main>
+</div>
+
+<script src="vendor/vue.global.prod.js"></script>
+<script src="vendor/echarts.min.js"></script>
+<script src="charts.js"></script>
+<script src="shaft.js"></script>
+<script src="fatigue.js"></script>
+<!-- 载荷谱分布型预设生成器（仿 KISSsoft）：纯函数，必须**在 app.js 之前**加载 —— 门 30 断言了顺序 -->
+<script src="spectrum_preset.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,384 @@
+{
+  "_doc": [
+    "有意的计算语义变更登记表。run_regression.sh（baseline 工作树 vs 当前代码）",
+    "只允许这里列出的路径发生变化；任何未登记的差异仍然判失败。",
+    "每条变更必须写清原因、日期、由谁拍板 —— 这样'语义变更'与'回归漂移'才分得开。"
+  ],
+  "changes": [
+    {
+      "id": "torque-gear-band-ramp-2026-10-01",
+      "date": "2026-10-01",
+      "decided_by": "用户（回复'甲'）",
+      "file": "calculators/force_calculator.py",
+      "what": "键在齿轮左侧时，齿轮带内扭矩插值按分段定义修正方向（ramp_down: from=torque_max → to=0）",
+      "why": [
+        "分段列表、调试打印、行内注释三处定义均为'从 torque_max 线性降到 0'，",
+        "而实现写成 torque_max - torque_max*(gear_end-pos)/(gear_end-gear_start)，得 pos=gear_start→0、pos=gear_end→torque_max，方向相反。",
+        "影响 stress_calculator 的扭剪应力 → 疲劳安全系数；旧实现在 x=180 处高估安全性（S3 u_notch SF 3.03→1.48）。"
+      ],
+      "affected_prefixes": {
+        "S0_default_shaft_key": [
+          "safety_factors.parallel_key_平键结束_2.",
+          "torque_func_samples"
+        ],
+        "S1_single_gear_parallel_key": [
+          "safety_factors.undercut_2.",
+          "torque_func_samples"
+        ],
+        "S2_gear_plus_ext_load": [
+          "safety_factors.undercut_2.",
+          "torque_func_samples"
+        ],
+        "S3_splined_key_notch": [
+          "safety_factors.u_notch.",
+          "safety_factors.undercut_2.",
+          "torque_func_samples"
+        ]
+      },
+      "note": "只有位于齿轮带 [164,216] 内的安全系数位置受影响；其余 634~742 个键逐位不变。W4 追加的 S4/S5 与 S1 同几何（齿轮带同为 [164,216]），受影响位置同样是 undercut_2@200 —— 见下面两条 added_in_w4。"
+    },
+    {
+      "id": "torque-gear-band-ramp-2026-10-01-s4s5",
+      "date": "2026-10-01",
+      "decided_by": "用户（回复'甲'）",
+      "file": "calculators/force_calculator.py",
+      "what": "同一条修正对 W4 新增工况 S4/S5 的影响登记（与 S1 同几何，齿轮带 [164,216]）",
+      "why": [
+        "S4/S5 的 __before 快照由 baseline worktree 生成，仍带旧方向；__golden 为修正后行为。"
+      ],
+      "affected_prefixes": {
+        "S4_transverse_hole_notch": [
+          "safety_factors.undercut_2.",
+          "torque_func_samples"
+        ],
+        "S5_rect_notch": [
+          "safety_factors.undercut_2.",
+          "torque_func_samples"
+        ]
+      },
+      "added_in_w4": true,
+      "note": "实测 S4/S5 各 5 个键变化（undercut_2 的 SF/SB 与 3 个许用应力幅 + torque_func_samples）。"
+    },
+    {
+      "id": "gear-band-b2-offset-2026-10-01",
+      "date": "2026-10-01",
+      "decided_by": "用户（回复'改'）",
+      "file": "calculators/force_calculator.py",
+      "what": "齿轮体区间由 [o_gear − b, o_gear] 修正为 [o_gear − b/2, o_gear + b/2]（o_gear 是合力点 = 装配位置 − b/2）",
+      "why": [
+        "输入字段标签是『装配位置(以齿轮右侧为基准)』，而 o_gear_force 被定义为合力点 = 装配位置 − b/2（P1 时用户拍板）。",
+        "分段定义仍按『o_gear 就是齿轮右端面』写：gear_start = o_gear - b、gear_end = o_gear，",
+        "于是齿轮带整体左移 b/2（装配位置 242、b=52 时得 [164,216]，真实齿轮体是 [190,242]）。",
+        "后果：x∈[164,190] 扭矩被低估、x∈[216,242] 扭矩被当成 0 → 一律**高估安全性**；",
+        "实测 S3 的 U 形缺口 SF 1.476→1.026（跨过 1.2 判定线），S1/S4/S5 的 undercut_2@200 SF 3.184→2.002。",
+        "同一处口径错误还体现在轴图：桌面版 shaft_diagram 按『右边界对齐 o_gear_force』画齿轮方块，",
+        "已一并改为『以合力点为中心』（Web 的 frontend/shaft.js 同步）。"
+      ],
+      "affected_prefixes": {
+        "S0_default_shaft_key": [
+          "params.gear_info.",
+          "params.segments",
+          "params.torque_end",
+          "safety_factors.parallel_key_平键结束_2.",
+          "torque_func_samples"
+        ],
+        "S1_single_gear_parallel_key": [
+          "params.gear_info.",
+          "params.segments",
+          "params.torque_end",
+          "safety_factors.undercut_2.",
+          "torque_func_samples"
+        ],
+        "S2_gear_plus_ext_load": [
+          "params.gear_info.",
+          "params.segments",
+          "params.torque_end",
+          "safety_factors.undercut_2.",
+          "torque_func_samples"
+        ],
+        "S3_splined_key_notch": [
+          "params.gear_info.",
+          "params.segments",
+          "params.torque_end",
+          "safety_factors.u_notch.",
+          "safety_factors.undercut_2.",
+          "torque_func_samples"
+        ],
+        "S4_transverse_hole_notch": [
+          "params.gear_info.",
+          "params.segments",
+          "params.torque_end",
+          "safety_factors.undercut_2.",
+          "torque_func_samples"
+        ],
+        "S5_rect_notch": [
+          "params.gear_info.",
+          "params.segments",
+          "params.torque_end",
+          "safety_factors.undercut_2.",
+          "torque_func_samples"
+        ]
+      },
+      "note": "六个工况的轴承/齿轮载荷点相同（同几何），所以受影响位置集中在齿轮带附近；弯矩/挠度曲线**数值不变**（已实测：共同 x 上 0 处不一致），只有 API 降采样锚点随之改变。护栏见 tests/test_gear_band_geometry.py。"
+    },
+    {
+      "id": "gear-position-is-midpoint-2026-10-01",
+      "date": "2026-10-01",
+      "decided_by": "用户（回复『确认』，采纳『乙』：齿轮在轴上的位置改为由齿轮中点定义）",
+      "file": "calculators/force_calculator.py",
+      "what": "齿轮位置口径变更：『输入 = 齿轮右端面，合力点 = position − b/2』→『输入 = 齿轮中点 = 合力点』；齿轮体 = [position ∓ b/2]，轴图方块/标注以输入值为中心",
+      "why": [
+        "旧口径下同一个数字被三处按两种方式解释：UI 标签/API 描述写『右端面』，",
+        "calculate_gear_params 把它当右端面减去 b/2 得到合力点，而轴图（桌面 update_shaft_diagram_only）",
+        "直接把 gear_pos 当齿轮参考位置传给绘制 —— 原项目桌面版因此方块比扭矩带右移 b/2，",
+        "且轴上被标注的数字（216）与用户输入（242）不是同一个数。",
+        "改为『输入即中点』后：o_gear_force == position，齿轮体/扭矩带/轴图方块/标注/点载荷作用点",
+        "全部落在同一个数上，桌面与 Web 也不再分叉（实测：桌面 gear_positions[0][0] == params['o_gear_force']）。"
+      ],
+      "affected_prefixes": {
+        "S0_default_shaft_key": [
+          "params.Fa_DE_bearing",
+          "params.Fa_NDE_bearing",
+          "params.Fr_",
+          "params.FrM_",
+          "params.Fs_",
+          "params.Mxy_",
+          "params.Mxz_",
+          "params.o_gear_force",
+          "params.gear_info.",
+          "params.segments",
+          "params.torque_end",
+          "torque_func_samples",
+          "safety_factors.undercut_2.",
+          "safety_factors.undercut_3.",
+          "safety_factors.undercut_4.",
+          "safety_factors.parallel_key_平键结束_2."
+        ],
+        "S1_single_gear_parallel_key": [
+          "params.Fa_DE_bearing",
+          "params.Fa_NDE_bearing",
+          "params.Fr_",
+          "params.FrM_",
+          "params.Fs_",
+          "params.Mxy_",
+          "params.Mxz_",
+          "params.o_gear_force",
+          "params.gear_info.",
+          "params.segments",
+          "params.torque_end",
+          "torque_func_samples",
+          "safety_factors.undercut_2."
+        ],
+        "S2_gear_plus_ext_load": [
+          "params.Fa_DE_bearing",
+          "params.Fa_NDE_bearing",
+          "params.Fr_",
+          "params.FrM_",
+          "params.Fs_",
+          "params.Mxy_",
+          "params.Mxz_",
+          "params.o_gear_force",
+          "params.gear_info.",
+          "params.segments",
+          "params.torque_end",
+          "torque_func_samples",
+          "params.B_extMxy_",
+          "safety_factors.undercut_2."
+        ],
+        "S3_splined_key_notch": [
+          "params.Fa_DE_bearing",
+          "params.Fa_NDE_bearing",
+          "params.Fr_",
+          "params.FrM_",
+          "params.Fs_",
+          "params.Mxy_",
+          "params.Mxz_",
+          "params.o_gear_force",
+          "params.gear_info.",
+          "params.segments",
+          "params.torque_end",
+          "torque_func_samples",
+          "safety_factors.u_notch.",
+          "safety_factors.undercut_2."
+        ],
+        "S4_transverse_hole_notch": [
+          "params.Fa_DE_bearing",
+          "params.Fa_NDE_bearing",
+          "params.Fr_",
+          "params.FrM_",
+          "params.Fs_",
+          "params.Mxy_",
+          "params.Mxz_",
+          "params.o_gear_force",
+          "params.gear_info.",
+          "params.segments",
+          "params.torque_end",
+          "torque_func_samples",
+          "safety_factors.undercut_2."
+        ],
+        "S5_rect_notch": [
+          "params.Fa_DE_bearing",
+          "params.Fa_NDE_bearing",
+          "params.Fr_",
+          "params.FrM_",
+          "params.Fs_",
+          "params.Mxy_",
+          "params.Mxz_",
+          "params.o_gear_force",
+          "params.gear_info.",
+          "params.segments",
+          "params.torque_end",
+          "torque_func_samples",
+          "safety_factors.rect_notch.",
+          "safety_factors.undercut_2."
+        ]
+      },
+      "note": "影响面比上一轮大：齿轮点载荷沿轴移动 b/2（S1~S5：216→242）→ 支反力变化 → 全轴弯矩变化 → 凡是弯矩不为 0 的疲劳校核位置的安全系数都变。实测 S0 4 个位置（undercut_2/3/4、平键结束_2）、S3 2 个（u_notch、undercut_2）、S5 2 个（rect_notch、undercut_2）、S1/S2/S4 各 1 个（undercut_2）；位于 DE 轴承左侧（弯矩≈0）的平键位置只受扭矩/轴向力控制，逐位不变。无一工况跨越 SF=1.2 判定线。护栏见 tests/test_gear_band_geometry.py（已改为中点口径）。 金标（api 侧 diagrams.*）也随重基线化：弯矩/挠度曲线数值与锚点全程变化，扭矩带整体右移 b/2（S1~S5 knots 190/242 → 216/268）。 注：本表只管桌面快照（run_regression.sh）；API 侧的 diagrams.* 金标另行重基线化。"
+    },
+    {
+      "id": "undercut-net-section-2026-10-01",
+      "date": "2026-10-01",
+      "decided_by": "用户（回复『dsmall -2*t1 是正确的』）",
+      "file": "notch/notch_and_concentration_calculator.py + calculators/shaft_calculator.py + calculators/stress_calculator.py + services/safety.py",
+      "what": "退刀槽校核截面改为**槽底净截面**：d_notch = d_small - 2*t1（等价 d_large - 2*t，t = step/2 + t1），A/W/Wp 三者一起缩放；同时修掉『取最近截面』按列表顺序命中**大端**的缺陷（下降台阶 @299.57 曾用小端 70 应得 69.4，旧实现却取到大端 79 → A 4901.67 比小端还大）",
+      "why": [
+        "改动前：A/W/Wp 只由 d_small 决定（t、r 完全不进截面属性），退刀槽的削弱全靠 α→β→K 系数链体现。",
+        "用户口径：退刀槽所在截面的有效直径就是**槽底**，即 d_small - 2*t1 —— 与同族缺口（U/V/矩形 d_net = d - 2t）同约定。",
+        "影响：退刀槽处 σ_b = M/W、τ = T/Wp 随净截面变大而升高 → SF 下降（实测预设 undercut_2@198 SF 7.6113→7.4179，",
+        "undercut_4@299.57 SF 421.53→306.88 且截面由误用的大端 79 改为小端 70 的槽底 69.4）。",
+        "只改报告值不算修好：本项已配门 28（含『应力条目实际用的是净截面』的探针 + 变异自检）。"
+      ],
+      "affected_prefixes": {
+        "S0_default_shaft_key": [
+          "safety_factors.undercut_1."
+        ],
+        "S1_single_gear_parallel_key": [
+          "safety_factors.undercut_1.",
+          "safety_factors.undercut_3."
+        ],
+        "S2_gear_plus_ext_load": [
+          "safety_factors.undercut_1.",
+          "safety_factors.undercut_3."
+        ],
+        "S3_splined_key_notch": [
+          "safety_factors.undercut_1.",
+          "safety_factors.undercut_3."
+        ],
+        "S4_transverse_hole_notch": [
+          "safety_factors.undercut_1.",
+          "safety_factors.undercut_3."
+        ],
+        "S5_rect_notch": [
+          "safety_factors.undercut_1.",
+          "safety_factors.undercut_3."
+        ]
+      },
+      "note": "S0~S5 的 undercut_2 早已被前面几条登记项按**路径**放行，故本次不再重复列出；其余退刀槽位置为零应力截面（SF=inf），只变 area/W/Wp/diameter，SF 不变。"
+    },
+    {
+      "id": "sigma-mv-signed-von-mises-2026-12-27",
+      "date": "2026-12-27",
+      "decided_by": "用户（代码评审问题二，回复「1改」）",
+      "file": "calculators/stress_calculator.py",
+      "what": "组合平均应力 sigma_mv 改为带符号 von Mises：sign(σ_sum)·sqrt(σ_sum²+3·τ_tm²)（σ_sum<0 取负）；σ_sum=0 仍取正。H 仅作诊断量保留原式（σ³/|σ|+3τ²），不再参与 sigma_mv 取值；tau_mv 规则不变（sigma_mv<0 → 0，否则 sigma_mv/√3）。",
+      "why": [
+        "旧式 σ_sum<0 时 H = σ³/|σ| + 3τ² → σ_mv = sign(H)·sqrt(|H|)，幅值 √(σ²−3τ²)：扭转反而减小压缩等效应力，3τ²>σ² 时把压缩状态算成正的，且 H=0 时 H/abs(H) 除零。",
+        "例：σ=−100、τ=20 旧式得 −93.81（且在 (−100, 57.735026918962575) 处 H 精确为 0 → ZeroDivisionError）；带符号 von Mises 得 −105.83，并满足拉伸/压缩/纯扭转/压扭四处连续性。",
+        "影响面：S0–S5 负 σ_sum 采样点出现在齿轮带 242mm 附近（各工况 1767~2191/10000 点），但校核截面只取缺口位置，仅 S5 的 rect_notch@260 落在负区 → 该项 6 个字段变化（SF 2.4029→2.5733，sigma_zdADK 35.88→151.58，sigma_mv +7.679→−7.734，tau_mv 4.433→0）。"
+      ],
+      "affected_prefixes": {
+        "S5_rect_notch": [
+          "safety_factors.rect_notch."
+        ]
+      },
+      "note": "API __golden（tests/snap/S5_rect_notch__golden.json）已由 regen_golden.sh 重签，差异范围审计逐条对上这 6 处（其余 5 工况 0 处差异）。S5 的 safety_factors.rect_notch. 前缀此前已因 gear-position-is-midpoint 那条登记在表内，故门 5 未报红 —— 本条是**口径变更的独立留档**，不是让门变绿。横向销孔修复（trans_hole_* 字段名统一 + 应力链净截面）在 6 个金标工况里数值零变化（S4 的销孔在 100mm 处应力为 0，仅应力条目 section props 变化，未进 API 响应）；其行为变化由门 31 的专用用例覆盖。"
+    },
+    {
+      "id": "extload-strict-statics-2026-12-27",
+      "date": "2026-12-27",
+      "decided_by": "用户（「严格按静力修正，不重签」→ 随后「重签S2」）",
+      "file": "calculators/bending_calculator.py",
+      "what": "外伸段（作用点在两支点之外）点载荷支反力改为严格静力：R_B = F·(x_f − x_A)/L、R_A = F − R_B（带符号力臂），取消旧「镜像进跨内」分支；services/equilibrium.py::_arm 同步改带符号力臂并删除披露项 EQUILIBRIUM_MOMENT_XY_PHYSICAL；齐带修 calculators/axial_force_calculator.py「单侧固定+单侧固定」else 分支 Fa_NDE 丢负号",
+      "why": [
+        "旧实现：左外伸 a = x_A − x_f、R_B = F·a/L、R_A = F − R_B，等价于把载荷镜像到跨内 A 右侧 a 处 —— 对 A 取矩不成立（R_B·L 与 F·(x_f − x_A) 反号），近端支反力被低估、远端反力符号相反。",
+        "S2（外部径向力 1500 N @ 80 mm，压力中心支点 175.905 / 300.825，L=124.920、a=95.905）：旧 FR_extFr_xy_DE=−348.403 / NDE=−1151.597；严格静力 −2651.597 / +1151.597。闭式解与 API 输出逐位一致。",
+        "影响面：只有外伸段载荷工况变。跨内载荷 (x_A ≤ x_f ≤ x_B) 走原表达式 → 与旧实现逐位相同，S0/S1/S3/S4/S5 金标 0 处差异。",
+        "S2 受影响 25 条路径：支反力/轴承径向力/诱导轴向力 Fr_*、Fs_*、Fa_* 与 undercut_2 处的 σ_zd（由 Fa 引起）与 SF/SB；stress 曲线 max/top 随之变。弯矩曲线逐位未变（外伸段弯矩本来就是悬臂公式）。",
+        "轴向力符号口径：Fa_DE = +方向、Fa_NDE = −方向，平衡式 Fa_DE + Fa_NDE + ΣFa = 0（门 42 EQUILIBRIUM_AXIAL）。6 个金标工况全走 if 分支，该符号 bug 不影响金标数值。"
+      ],
+      "affected_prefixes": {
+        "S2_gear_plus_ext_load": [
+          "params.FR_extFr_xy_DE_bearing",
+          "params.FR_extFr_xy_NDE_bearing",
+          "params.Fa_DE_bearing",
+          "params.Fa_NDE_bearing",
+          "params.Fr_DE_bearing",
+          "params.Fr_NDE_bearing",
+          "params.Fr_xy_DE_total",
+          "params.Fr_xy_NDE_total",
+          "params.Fs_DE_bearing",
+          "params.Fs_NDE_bearing",
+          "safety_factors.undercut_2.",
+          "diagrams.stress."
+        ]
+      },
+      "note": "API __golden（tests/snap/S2_gear_plus_ext_load__golden.json）已由 regen_golden.sh 重签，差异范围审计逐条对上这 25 处（其余 5 工况 0 处差异）。S0/S1/S3/S4/S5 未变 → 门 5 / 门 7 的 S2 红灯随本次重签转绿。"
+    },
+    {
+      "id": "torque-role-field-2026-12-27",
+      "date": "2026-12-27",
+      "decided_by": "用户（方案 v1 裁定：A 未声明算输出 / B 按功率归一化 / C 0 输入允许；「3重签」）",
+      "file": "models/load_model.py",
+      "what": "GearLoad / ConnectionElement 新增 role 字段（自动/输入/输出，默认「自动」）；金标快照因此每个齿轮多一个 params.gears[i].role='自动'。**无数值变化**：全部「自动」时扭矩分配走原分支，S0–S5 全部结果路径逐位未变。",
+      "why": [
+        "P4d：扭矩角色原先只能按「位置最左=输入」推断，实际布置最右输入时会被算反。",
+        "本轮只新增字段；显式角色（role!=自动）才改变分配，且金标工况全是自动。",
+        "审计：regen_golden.sh --allow params.gears → 6 工况各 1 处差异，均为新增 role 键。"
+      ],
+      "affected_prefixes": {
+        "S0_default_shaft_key": [
+          "params.gears"
+        ],
+        "S1_single_gear_parallel_key": [
+          "params.gears"
+        ],
+        "S2_gear_plus_ext_load": [
+          "params.gears"
+        ],
+        "S3_splined_key_notch": [
+          "params.gears"
+        ],
+        "S4_transverse_hole_notch": [
+          "params.gears"
+        ],
+        "S5_rect_notch": [
+          "params.gears"
+        ]
+      },
+      "note": "字段新增，不是数值语义变更；登记以便 regen 审计与后续对拍可追溯。"
+    },
+    {
+      "id": "sb-sign-invariant-2026-12-27",
+      "date": "2026-12-27",
+      "decided_by": "用户（裁定 B：|t_zd|+|t_b| 幅值叠加 + 守卫按范数判零）",
+      "file": "notch/notch_and_concentration_calculator.py",
+      "what": "屈服安全系数 SB 改为 SB = 1/√[(abs(σ_zdmax)/σ_zdFK + abs(σ_bmax)/σ_bFK)² + (τ_tmax/τ_tFK)²]，守卫按范数判零；SF 守卫同步改为范数判零（三项恒非负，数值不变）。",
+      "why": [
+        "旧守卫用带符号代数和 (t_zd + t_b + t_tau) > 0，与公式里的平方自相矛盾：σ_zdmax<0（轴向压缩）或 τ_tmax<0（扭矩反向）主导时和 <0 → 误报 SB=inf。",
+        "σ_bmax 由 M_total = |MFr| + |B_extMxy| + |FR_extMxy| 得到（恒 ≥0，是拉侧幅值），故最危险纤维的合成幅值为 abs(σ_zd) + abs(σ_b) → 取幅值叠加。",
+        "实测：默认算例 undercut_4 由 inf → 747.0695；齿轮功率角色=输入（扭矩曲线整体反号、幅值逐点相同）时 undercut_1/2 与平键端 SB 与自动工况一致（此前全为 inf）；S5 rect_notch 18.9509 → 17.4393。",
+        "审计：regen_golden.sh --allow safety_factors --allow params.rect_notch_safety_factors → S0 1 处、S5 2 处，其余工况 0 处；SF 全部逐位未变。"
+      ],
+      "affected_prefixes": {
+        "S0_default_shaft_key": [
+          "safety_factors.undercut_4.SB"
+        ],
+        "S5_rect_notch": [
+          "safety_factors.rect_notch.SB",
+          "params.rect_notch_safety_factors.rect_notch.SB"
+        ]
+      },
+      "note": "屈服安全系数符号不变性修正（用户裁定 B）；SF 不变；tests/test_fatigue_boundaries.py 新增 D1–D5（拉伸/压缩/纯扭/压+扭/零应力）。"
+    }
+  ]
+}

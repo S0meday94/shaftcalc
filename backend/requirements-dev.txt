@@ -1,0 +1,5 @@
+# backend/requirements-dev.txt —— 测试依赖（固定版本）
+# 安装：pip install -r backend/requirements-dev.txt
+
+pytest==9.2.0
+httpx==0.25.2

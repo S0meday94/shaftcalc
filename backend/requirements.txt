@@ -1,0 +1,21 @@
+# backend/requirements.txt —— 后端运行依赖（固定版本）
+#
+# 回归测试是逐位比较，依赖版本变化会影响浮点与 JSON 序列化行为，因此全部用 ==。
+# 升级流程：改这里 → 新 venv 安装 → tests/run_all.sh + tests/run_fem.sh，数值变化须登记。
+#
+# 安装（Python 3.12）：
+#   python3.12 -m venv <venv>
+#   <venv>/bin/pip install -r backend/requirements.txt
+#
+# 说明：gmsh==5.0.0 是 Python API（FEM 网格建模）；求解器 calculix-ccx 用 apt 安装，
+# 见 docs/FEM环境与验证算例.md；FEM 云图渲染在独立 venv（backend/requirements-viz.txt）。
+
+fastapi==0.141.1
+starlette==1.6.0
+uvicorn[standard]==0.52.1
+pydantic==2.13.4
+pydantic_core==2.46.4
+anyio==4.13.0
+numpy==2.3.5
+scipy==1.18.0
+gmsh==5.0.0

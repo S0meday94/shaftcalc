@@ -1,0 +1,363 @@
+:root {
+  --bg: #0f131a; --panel: #161b24; --panel2: #1c2230; --line: #2a3342;
+  --fg: #dbe3ef; --dim: #8892a4; --accent: #4f8cff; --ok: #37d39b; --bad: #ff6b6b; --warn: #e5c07b;
+}
+html[data-theme="light"] {
+  --bg: #f4f6fa; --panel: #ffffff; --panel2: #eef2f8; --line: #d8e0ec;
+  --fg: #1d2735; --dim: #62708a; --accent: #2563eb; --ok: #12996b; --bad: #d33; --warn: #a9741a;
+}
+* { box-sizing: border-box; }
+[v-cloak] { display: none; }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 13px/1.5 "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+h2, h4 { margin: 0; font-size: 13px; font-weight: 600; }
+
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--panel);
+  position: sticky; top: 0; z-index: 20; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.tag { font-size: 11px; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--dim); }
+.tag.ok { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 45%, transparent); }
+.tag.bad { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 45%, transparent); }
+.actions { display: flex; gap: 8px; }
+
+.btn { background: var(--panel2); color: var(--fg); border: 1px solid var(--line);
+  border-radius: 6px; padding: 6px 12px; cursor: pointer; font-size: 12px; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.btn.primary:disabled { opacity: .6; cursor: progress; }
+.btn.ghost { padding: 6px 9px; }
+.mini { background: transparent; color: var(--accent); border: 1px solid var(--line);
+  border-radius: 4px; cursor: pointer; font-size: 11px; padding: 1px 6px; }
+.mini.danger { color: var(--bad); }
+.mini:disabled { opacity: .35; cursor: not-allowed; }
+
+.err { margin: 10px 16px 0; padding: 8px 12px; border-radius: 6px; color: var(--bad);
+  background: color-mix(in srgb, var(--bad) 12%, transparent); border: 1px solid color-mix(in srgb, var(--bad) 35%, transparent); }
+/* 结果不完整横幅（SC-005）：partial 结果必须显著区别于正式结果 */
+.partialbar { position: sticky; top: 0; z-index: 5; font-weight: 600; }
+.partialbar ul { margin: 6px 0 0; padding-left: 20px; font-weight: 400; }
+.partialbar li { margin: 2px 0; }
+.warn { margin: 8px 16px 0; padding-left: 26px; color: var(--warn); }
+.warn li { margin: 2px 0; }
+
+main { display: grid; grid-template-columns: minmax(320px, 400px) 1fr; gap: 12px; padding: 12px 16px 32px; align-items: start; }
+@media (max-width: 980px) { main { grid-template-columns: 1fr; } }
+
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.out { display: flex; flex-direction: column; gap: 12px; }
+.panelhead { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+.hint, .dim { color: var(--dim); }
+.small { font-size: 11px; }
+
+details { border-top: 1px solid var(--line); padding: 7px 0 3px; }
+details:first-of-type { border-top: 0; }
+/* 小分栏标题只作标注，点击不折叠（内容始终展开） */
+summary { cursor: default; font-weight: 600; font-size: 12.5px; color: var(--fg);
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  list-style: none; }
+summary::-webkit-details-marker { display: none; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: 6px 8px; margin-top: 8px; }
+label { display: flex; flex-direction: column; gap: 2px; font-size: 11px; color: var(--dim); }
+/* 下拉框绝不能包在 <label> 里：点 label 会把点击再转发给控件，
+   浏览器上表现为"下拉开了又立刻关"（读起来就是"没反应"）。
+   所以 select 用 div.fld + label[for] 的写法。2026-10-01 修。 */
+.fld { display: flex; flex-direction: column; gap: 2px; font-size: 11px; color: var(--dim); }
+.fld > label { display: block; }
+.fld > select, .fld > input { width: 100%; }
+input, select { background: var(--panel2); color: var(--fg); border: 1px solid var(--line);
+  border-radius: 5px; padding: 4px 6px; font-size: 12px; width: 100%; font-variant-numeric: tabular-nums; }
+input:focus, select:focus { outline: 1px solid var(--accent); border-color: var(--accent); }
+input:disabled { opacity: .5; }
+
+.sidebox { margin: 8px 0 4px; padding: 6px 8px; background: color-mix(in srgb, var(--panel2) 60%, transparent);
+  border: 1px solid var(--line); border-radius: 6px; }
+.sidebox h4 { color: var(--accent); margin-bottom: 2px; }
+.rowhead { display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+
+/* display:table 是**锁**：下面的通用容器类（如 .out{display:flex}）若被误用到表格上，
+   表格就会被拆成 flex 盒（thead/tbody 各自成盒 → 表头与表体列宽各算各的、列错位）。
+   本规则在 .out 之后声明，同优先级后者胜 —— 表格永远是真 table。门 29 守这条。 */
+.tbl { display: table; width: 100%; border-collapse: collapse; font-size: 11.5px; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.tbl th { text-align: left; color: var(--dim); font-weight: 500; padding: 3px 5px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.tbl td { padding: 2px 5px; border-bottom: 1px solid color-mix(in srgb, var(--line) 55%, transparent); }
+.tbl td.dim { color: var(--dim); }
+.tbl input, .tbl select { padding: 2px 4px; font-size: 11.5px; }
+.scroll { max-height: 300px; overflow: auto; }
+/* 表格横滚容器（不设高度上限）：移动端表格靠它横滚，而不是给 table 设 display:block（那会拆表导致列错位） */
+.tscroll { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.tbl.outtbl td:first-child { color: var(--dim); }
+.sfinf { color: var(--ok); }
+
+.kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 4px 10px; }
+.cell { display: flex; align-items: baseline; gap: 5px; font-variant-numeric: tabular-nums;
+  padding: 3px 0; border-bottom: 1px dashed color-mix(in srgb, var(--line) 60%, transparent); }
+.cell .lbl { font-size: 11px; color: var(--dim); flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cell .val { font-weight: 600; font-size: 12.5px; }
+.cell .unit { font-size: 10px; color: var(--dim); }
+
+.chart { width: 100%; height: 262px; }
+.halfpair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.halfpair > div { min-width: 0; }
+@media (max-width: 1400px) { .halfpair { grid-template-columns: 1fr; } }
+
+/* ---------------- W4：输出区 Tab ---------------- */
+.tabs { display: flex; align-items: center; gap: 6px; padding: 3px; border: 1px solid var(--line);
+  border-radius: 8px; background: var(--panel); }
+.tab { background: transparent; color: var(--dim); border: 1px solid transparent; border-radius: 6px;
+  padding: 5px 12px; cursor: pointer; font-size: 12.5px; display: inline-flex; align-items: center; gap: 5px; }
+.tab:hover { color: var(--fg); }
+.tab.active { background: var(--panel2); color: var(--fg); border-color: var(--line); font-weight: 600; }
+.tab .badge { font-size: 10px; padding: 0 5px; border-radius: 999px; border: 1px solid var(--line); color: var(--dim); }
+.tabhint { margin-left: auto; margin-right: 6px; }
+
+/* ---------------- W4：轴图 ---------------- */
+.shaftctl { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 2px 0 6px; }
+.rangewrap { flex-direction: row; align-items: center; gap: 8px; min-width: 210px; }
+.rangewrap input[type=range] { width: 140px; padding: 0; }
+.mono { font-variant-numeric: tabular-nums; }
+.shafthost { width: 100%; border: 1px solid var(--line); border-radius: 6px; overflow: hidden;
+  background: color-mix(in srgb, var(--panel2) 45%, transparent); cursor: grab; touch-action: none; }
+.shafthost.grabbing { cursor: grabbing; }
+.shaftsvg { display: block; width: 100%; height: auto; user-select: none; }
+
+/* ---------------- W4：疲劳系数页 ---------------- */
+.fslist td, .fslist th { white-space: nowrap; }
+.sorth { cursor: pointer; user-select: none; }
+.sorth:hover { color: var(--fg); }
+.sorth.on { color: var(--accent); }
+.sorth .arrow { font-size: 9px; margin-left: 3px; }
+.fslist tr.sel { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.linky { background: none; border: 0; padding: 0; cursor: pointer; color: var(--accent);
+  text-decoration: underline; font-size: 11.5px; }
+.sfbad { color: var(--bad); font-weight: 600; }
+.fgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+.fcard { border: 1px solid var(--line); border-radius: 6px; padding: 7px 9px;
+  background: color-mix(in srgb, var(--panel2) 40%, transparent); }
+.fcard h4 { color: var(--accent); margin-bottom: 4px; }
+.fdetail { margin-top: 2px; }
+.fdetail td { padding: 1px 4px; border-bottom: 1px solid color-mix(in srgb, var(--line) 40%, transparent); }
+.fdetail .fname { color: var(--fg); }
+.fdetail .fcode { color: var(--dim); font-size: 10px; margin-left: 5px; }
+.fdetail .fval { text-align: right; font-weight: 600; }
+.fdetail .fval.miss { color: var(--dim); font-weight: 400; }
+.fdetail .funit { color: var(--dim); font-size: 10px; width: 34px; }
+
+/* ===== 分步向导（Step 1：壳 —— 步骤条 / 分段 / 摘要条 / 底部导航）=====
+   自成一套变量，不依赖既有变量名，避免与 style.css 里的定义耦合。 */
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:10px 12px 0;padding:6px;border-radius:12px;
+  background:var(--wz-bg,#1e293b);border:1px solid var(--wz-line,#334155)}
+/* 未选中 = 白底（深浅两套主题都是白底），选中 = 橘黄，见下方 .stepbtn.on */
+.stepbtn{display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:9px;
+  border:1px solid #e2e8f0;background:#fff;color:#334155;font-size:13px;cursor:pointer}
+.stepbtn .num{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;
+  border-radius:50%;background:#e2e8f0;color:#475569;font-size:11px}
+.stepbtn .st{font-size:11px;color:#d97706}
+.stepbtn.done .st{color:#16a34a}
+.stepbtn.on{background:#f59e0b;border-color:#d97706;color:#3b2600}
+.stepbtn.on .num{background:#fff;color:#b45309}
+.stepbtn.bad.on{border-color:#dc2626}
+.pendinghint{color:#f59e0b}
+.dirtyhint{color:#f59e0b}
+/* 参数改过但没重算：手动模式下必须让"该点计算了"一眼可见 */
+.warnbar{background:rgba(245,158,11,.14);border:1px solid #f59e0b;color:#fbbf24;
+  border-radius:8px;padding:7px 10px;font-size:12px;margin:0 0 8px}
+html[data-theme="light"] .warnbar{color:#92400e;background:rgba(245,158,11,.12)}
+.btn.primary.needs{box-shadow:0 0 0 2px rgba(245,158,11,.55);animation:needspulse 1.5s ease-in-out infinite}
+@keyframes needspulse{0%,100%{box-shadow:0 0 0 2px rgba(245,158,11,.55)}50%{box-shadow:0 0 0 5px rgba(245,158,11,.15)}}
+/* 底部导航：真正的视口底部工具栏（fixed）。
+   之前用 sticky —— sticky 会"悬"在视口底部、把当时滚动到那一条的输入框盖住
+   （实测把 NDE 端的"中心位置"盖掉了）。改 fixed + 主区底部留白避让。
+   注意：它挂在 <aside v-show="step<=5"> 里，结果步整块 display:none，所以结果步不会出现。 */
+.wizfoot{position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;gap:8px;
+  justify-content:center;padding:9px 16px;background:var(--panel);
+  border-top:1px solid var(--line);box-shadow:0 -12px 26px -12px rgba(0,0,0,.75)}
+.wizfoot .btn{flex:0 1 260px}
+main:not(.resultmode){padding-bottom:84px}
+.panel.summary{display:flex;gap:16px;flex-wrap:wrap;align-items:center;padding:10px 14px;margin-bottom:10px}
+.panel.summary .cell{display:flex;align-items:baseline;gap:6px}
+.panel.summary .lbl{font-size:12px;color:#94a3b8}
+.panel.summary .val{font-size:18px;font-weight:600}
+.panel.summary .val.sfbad{color:#f87171}
+.panel.summary .unit{font-size:11px;color:#94a3b8}
+html[data-theme="light"] .steps{background:#f1f5f9;border-color:#e2e8f0}
+html[data-theme="light"] .stepbtn{color:#334155;border-color:#e2e8f0}
+html[data-theme="light"] .stepbtn .num{background:#e2e8f0;color:#475569}
+html[data-theme="light"] .stepbtn.done:not(.on) .num{background:#16a34a;color:#fff}
+/* 浅色主题的 html[...] .stepbtn{color} 权重高于 .stepbtn.bad，必须补一条，否则问题步丢了琥珀色 */
+html[data-theme="light"] .stepbtn.bad{color:#b45309}
+/* 选中态在浅色主题下同样是橘黄（这条比后面的 .stepbtn.on 权重高，故必须在两处都改） */
+html[data-theme="light"] .stepbtn.on{background:#f59e0b;border-color:#d97706;color:#3b2600}
+html[data-theme="light"] .stepbtn.on .num{background:#fff;color:#b45309}
+html[data-theme="light"] .stepbtn.on .cnt{background:#fff;color:#b45309}
+html[data-theme="light"] .stepbtn:not(:last-child)::after{background:#cbd5e1}
+html[data-theme="light"] .wizfoot{background:linear-gradient(to top,rgba(248,250,252,.95),rgba(248,250,252,0))}
+
+/* ===== Step 2：每步小结果预览 + 就地提示 ===== */
+.stephint{color:#f59e0b;margin:6px 12px 0}
+.pv{margin:10px 0 2px;padding:9px 11px;border-radius:10px;border:1px dashed #334155;background:rgba(148,163,184,.05)}
+.pvhead{font-size:12px;color:#94a3b8;margin-bottom:6px}
+.pvsvg svg{width:100%;height:auto;display:block}
+.pvrow{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;align-items:baseline}
+.pvrow b{font-weight:600;color:#cbd5e1;margin-right:4px}
+.pvrow em{font-style:normal;font-size:11px;color:#94a3b8;margin-left:2px}
+.pvrow .sfok{color:#22c55e}
+.pvrow .sfbad{color:#f87171}
+html[data-theme="light"] .pv{border-color:#e2e8f0;background:rgba(100,116,139,.05)}
+html[data-theme="light"] .pvrow b{color:#334155}
+
+/* ===== Step 3：结果作为独立步骤 ===== */
+main.resultmode{display:block !important}
+main.resultmode .out{width:100%}
+.stepbtn .cnt{font-size:11px;padding:0 5px;border-radius:8px;background:#dbeafe;color:#1d4ed8}
+.stepbtn.on .cnt{background:#fff;color:#b45309}
+.stepbtn .st{width:10px;text-align:center}
+
+/* ===================== Step 3（视觉细化）=====================
+   · 步条常驻顶部（sticky）+ 步与步之间的连线
+   · 当前步：蓝色底 + 外发光；已完成：序号变绿；问题步：琥珀；未算的结果步：变暗（pend）
+   · 结果摘要条：桌面=普通面板；≤820px=底部抽屉（见文件末尾的手机端段） */
+.steps{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;position:sticky;top:0;z-index:30;
+  backdrop-filter:saturate(140%) blur(6px);scrollbar-width:thin}
+.steps::-webkit-scrollbar{height:4px}
+.steps::-webkit-scrollbar-thumb{background:rgba(148,163,184,.35);border-radius:4px}
+.stepbtn{flex:0 0 auto;position:relative;transition:background .15s,border-color .15s,color .15s,opacity .15s}
+/* 步与步之间的连线（末项不画）：底衬换成中灰，白底步条之间才看得出来 */
+.stepbtn:not(:last-child)::after{content:"";position:absolute;right:-7px;top:50%;width:8px;height:2px;
+  background:#64748b;transform:translateY(-50%);pointer-events:none}
+/* 当前步 = 橘黄实心（未选中 = 白底，见文件上方的 .stepbtn 基础规则） */
+.stepbtn.on{background:#f59e0b;border-color:#d97706;color:#3b2600;
+  box-shadow:0 0 0 1px rgba(245,158,11,.45),0 2px 12px rgba(245,158,11,.30)}
+.stepbtn.on .num{background:#fff;color:#b45309}
+/* 当前步里的 ✔ / ! 也要跟着底色走：橘黄实心上绿字发浑，用深棕 */
+.stepbtn.on .st{color:#3b2600}
+/* 已完成：序号变绿。必须 :not(.on) —— 否则 done 会盖掉当前步的橘黄徽标 */
+.stepbtn.done:not(.on) .num{background:#16a34a;color:#fff}
+/* 问题步：琥珀（当前步与非当前步都要看出来）。白底上浅琥珀看不清，用深琥珀 #b45309 */
+.stepbtn.bad{color:#b45309}
+.stepbtn.bad .num{background:rgba(245,158,11,.20);color:#b45309}
+/* 问题步 + 当前步：橘黄实心 + 红环。字色/徽标必须显式压深，
+   否则琥珀字压在橘黄底上糊成一片，"当前"和"有问题"两个信息都丢了 */
+.stepbtn.bad.on{border-color:#dc2626;box-shadow:0 0 0 2px rgba(220,38,38,.45);color:#3b2600}
+.stepbtn.bad.on .num{background:#fff;color:#b91c1c}
+.stepbtn.bad.on .st{color:#b91c1c}
+/* 未计算的结果步：原来整块 opacity:.5 —— 两个副作用都踩了：
+   ① 白底被压成灰，和「未选中=白」直接打架；
+   ② 当前步若落在这种步上（默认落地页就是第 8 步疲劳系数！），橘黄被压成 50% 透明叠在深色底栏上
+      看着像暗褐色 → 用户会觉得"选中了但没变色"（2026-10-01 实测 rgba(245,158,11,.5)）。
+   改为：白底/橘黄底一律不动，只把文字与徽标调淡 */
+.stepbtn.pend .lab,.stepbtn.pend .st{color:#94a3b8}
+.stepbtn.pend .num{background:#eef2f7;color:#94a3b8}
+/* 当前步不参与"变淡"：选中必须是满色橘黄 */
+.stepbtn.pend.on .lab,.stepbtn.pend.on .st{color:#3b2600}
+.stepbtn.pend.on .num{background:#fff;color:#b45309}
+/* 桌面端：整体一条摘要面板（把手按钮隐藏） */
+.sumtoggle{display:none}
+.sumcells{display:flex;gap:16px;flex-wrap:wrap;align-items:center;width:100%}
+/* 空态引导（外载表等） */
+.empty{padding:12px 4px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.empty p{margin:0;font-size:12px;color:var(--dim);line-height:1.6}
+.empty .btn{align-self:flex-start}
+/* 嵌套小节（轴承高级参数）：比外层轻，不抢注意力 */
+details.sub{margin-top:6px;border-left:2px solid var(--line);padding-left:8px}
+details.sub>summary{font-size:11.5px;color:var(--dim);cursor:default;padding:2px 0}
+/* 输入步（step ≤ 5）：结果已经独立成步，右边**没有**结果面板 →
+   若仍用两列栅格，右半屏是一大片空白、表单还被挤成 400px 窄条。
+   所以输入步改单列 + 居中限宽（结果步仍走 main.resultmode 的通栏）。 */
+main:not(.resultmode){display:block}
+main:not(.resultmode) .form{max-width:920px;margin:0 auto}
+/* 标题行加宽后别把「输入参数」折成两行 */
+.panelhead{flex-wrap:wrap;row-gap:4px}
+.panelhead h2{white-space:nowrap}
+
+/* ===================== 第 ⑨ 步：载荷谱（DIN 743-4）===================== */
+.spenable{display:flex;align-items:flex-start;gap:8px;margin:8px 0;font-size:13px;cursor:pointer;
+  line-height:1.5}
+.spenable input[type=checkbox]{margin-top:2px;flex:0 0 auto;width:auto}
+.spbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0 8px}
+.spbar .hint{margin-left:auto;text-align:right}
+.spgrid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+table.spectbl{font-size:12.5px}
+table.spectbl th,table.spectbl td{padding:3px 5px;white-space:nowrap}
+table.spectbl input[type=number]{width:76px}
+table.spectbl input[type=text]{width:118px}
+table.spectbl td .btn.mini{padding:0 6px;min-width:26px}
+
+/* ===================== 手机端（≤820px）===================== */
+@media (max-width:820px){
+  /* 步条：横向滚动（不再是换行），常驻顶部 */
+  .steps{margin:8px 8px 0;padding:5px;gap:4px;flex-wrap:nowrap;overflow-x:auto;position:sticky;top:0}
+  .stepbtn{padding:5px 8px;font-size:12px;gap:4px}
+  .stepbtn .num{width:16px;height:16px;font-size:10px}
+  .stepbtn:not(:last-child)::after{right:-6px;width:6px}
+
+  /* 表单单列更省地方：两列（窄到 420px 以下自动变一列） */
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 6px}
+  /* iOS 上字号 <16px 的输入框会触发页面自动缩放，必须抬到 16px */
+  input,select{font-size:16px;padding:6px 7px}
+  .btn{font-size:14px;padding:9px 12px;min-height:40px}
+  .mini{min-height:32px;min-width:32px}
+
+  /* 表格：**必须保持真 table** —— display 绝不能改成 block：那会让 thead/tbody
+     各自成为一个独立的"表"，列宽各算各的 ⇒ **表头与表体错位**（列名与内容对不上）。
+     横滚交给外层容器（.scroll / .tscroll），表格本身只加 nowrap。 */
+  table.tbl,table.rows{white-space:nowrap}
+  table.tbl td,table.tbl th,table.rows td,table.rows th{padding:4px 6px}
+  /* 单元格里的输入框不要被 nowrap 撑爆：给个合理宽度 */
+  table.tbl input[type=number],table.rows input[type=number]{width:86px}
+  table.tbl input[type=text],table.rows input[type=text]{width:80px}
+  table.tbl select,table.rows select{width:auto;min-width:84px}
+
+  /* 抽屉叠在底部导航之上（底部导航 fixed 在视口最底） */
+  .panel.summary{position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom,0px));
+    margin:0;z-index:50;border-radius:14px 14px 0 0;padding:0 12px;
+    box-shadow:0 -6px 24px rgba(0,0,0,.45)}
+  .sumtoggle{display:flex;align-items:center;gap:10px;width:100%;height:52px;
+    background:transparent;border:0;color:var(--fg);font-size:13px;cursor:pointer;
+    text-align:left;padding:0}
+  .sumtoggle .st-sf{font-size:16px;font-weight:700}
+  .sumtoggle .st-sf.sfbad{color:#f87171}
+  .sumtoggle .st-at{font-size:11px;color:var(--dim)}
+  .sumtoggle .st-t{font-size:11px;color:var(--dim);margin-left:auto}
+  .sumtoggle .st-chev{font-size:12px;color:var(--dim)}
+  .panel.summary .sumcells{display:none}
+  .panel.summary.open .sumcells{display:flex;gap:12px;padding:0 0 12px;max-height:44vh;overflow-y:auto}
+  /* 底部留白：导航条 + 摘要抽屉把手 */
+  .wizfoot{padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px))}
+  .wizfoot .btn{flex:1 1 0}
+  body{padding-bottom:calc(122px + env(safe-area-inset-bottom,0px))}
+  main:not(.resultmode){padding-bottom:calc(122px + env(safe-area-inset-bottom,0px))}
+  /* 图表在手机上矮一点，少滚一点 */
+  .chart{height:220px !important}
+  .out>.panel{margin-top:8px}
+}
+@media (max-width:420px){
+  .grid{grid-template-columns:1fr}
+}
+
+
+/* ---- 缺口类型示意图（2026-12-27：frontend/img/ 下的 PNG 之前只躺在仓库根目录、页面没引用）---- */
+.notchfigs { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 8px; margin: 10px 0 4px; }
+.notchfigs figure { margin: 0; padding: 6px; background: var(--panel2);
+  border: 1px solid var(--line); border-radius: 6px; }
+.notchfigs img { display: block; width: 100%; height: 96px; object-fit: contain;
+  background: #fff; border-radius: 4px; }
+.notchfigs figcaption { margin-top: 5px; font-size: 11px; line-height: 1.4; color: var(--dim); }
+.notchfigs figcaption b { color: var(--fg); }
+.notchfigs code { font-family: ui-monospace, Menlo, Consolas, monospace; color: var(--accent); }
+.notchfig-inline { height: 62px; vertical-align: middle; margin: 0 6px 0 10px;
+  background: #fff; padding: 2px; border-radius: 4px; border: 1px solid var(--line); }
+@media (max-width:420px){
+  .notchfigs{grid-template-columns:1fr 1fr}
+  .notchfigs img{height:80px}
+}
+/* 第 5 步「应力类型」的两张图是**文字表 / 波形图**（不是简笔几何），96px 高看不清公式
+   与 R 值 → 单独放大：2 列、240px 高；点图仍可看原尺寸。 */
+.notchfigs.ratiofigs{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.notchfigs.ratiofigs img{height:240px}
+@media (max-width:420px){
+  .notchfigs.ratiofigs{grid-template-columns:1fr}
+  .notchfigs.ratiofigs img{height:190px}
+}

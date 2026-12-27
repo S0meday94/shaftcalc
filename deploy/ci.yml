@@ -1,0 +1,62 @@
+# deploy/ci.yml —— CI 标准环境的**唯一真源**（SC-013）
+#
+# 为什么要放在 deploy/ 而不是直接提交 .github/workflows/：
+#   推送 .github/workflows/*.yml 需要 GitHub PAT 带 `workflow` scope；当前项目的
+#   PAT 没有该 scope，push 会被拒（实测 2026-12-27）。所以真源放这里（普通文件，能推），
+#   本地同时保留一份 .github/workflows/ci.yml（未跟踪）。
+#   拿到带 workflow scope 的 token 后：
+#       cp deploy/ci.yml .github/workflows/ci.yml && git add -f .github/workflows/ci.yml \
+#         && git commit -m "启用 CI 工作流" && git push
+#   tests/test_numeric_env.py（门 47）校验 deploy/ci.yml 的内容；若本地存在
+#   .github/workflows/ci.yml，还要求两份逐字节一致（防漂移）。
+
+name: shaftcalc 验收
+
+# 标准运行环境：Python 3.12.3 + 固定版本依赖 + 逐位金标比较。
+# 本地等价命令：bash tests/run_all.sh
+#               bash tests/run_fem.sh   （FEM：gmsh + calculix-ccx）
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  unit-and-golden:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.3'
+      - name: 安装依赖（固定版本）
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt -r backend/requirements-dev.txt
+      - name: 环境基线自检（版本/依赖指纹；不一致 → 退出码 2，不算代码回归）
+        run: python tests/check_env.py
+      - name: 总验收（逐位金标 + 校验 + 前端静态检查）
+        env:
+          PY: python
+          APIPY: python
+        run: bash tests/run_all.sh
+
+  fem:
+    # FEM 依赖系统包 calculix-ccx 与 Python 包 gmsh；ubuntu-22.04 runner 上需 apt 安装。
+    # 该 job 只在手动触发时跑（apt/求解器版本未在 runner 上逐次验证过，不阻断主流程）。
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.3'
+      - name: 安装 FEM 依赖
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y calculix-ccx
+          pip install -r backend/requirements.txt -r backend/requirements-dev.txt
+      - name: FEM 回归 + 网格收敛
+        env:
+          PY: python
+        run: bash tests/run_fem.sh

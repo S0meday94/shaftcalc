@@ -1,0 +1,16 @@
+# backend/requirements-viz.txt —— FEM 云图渲染依赖（独立 venv，固定版本）
+#
+# PyVista / VTK 体积较大且依赖 numpy 2.5.x，与后端 venv 的数值栈（numpy 2.3.5）隔离安装。
+# 后端通过环境变量 SHAFTCALC_PVPY 指向该 venv 的 python（见 backend/app/fem_service.py）。
+#
+# 安装：
+#   python3.12 -m venv <venv>
+#   <venv>/bin/pip install -r backend/requirements-viz.txt
+# 系统还需：apt-get install -y xvfb（离屏渲染用 xvfb-run）
+# 运行时：   xvfb-run -a -s '-screen 0 900x700x24' ~/.hermes/venvs/pyvista/bin/python ...
+
+pyvista==0.49.3
+vtk==9.7.3
+matplotlib==3.11.2
+numpy==2.5.5
+pillow==13.0.0

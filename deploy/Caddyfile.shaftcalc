@@ -1,0 +1,23 @@
+# deploy/Caddyfile.shaftcalc —— Caddy 片段：/shaftcalc/* = 静态前端 + /api/* 反代
+#
+# 用法：把下面整段并入 /etc/caddy/Caddyfile 的站点块（或 include 进来），
+#       然后 sudo caddy validate --config /etc/caddy/Caddyfile && sudo systemctl reload caddy
+#
+# 说明：
+#   · 前端静态根 /var/www/shaftcalc 是 **副本**（不是软链）——改仓库前端后必须跑
+#     `bash scripts/deploy_shaftcalc.sh` 同步（该脚本逐文件 md5 校验；权限修 644 防 403）
+#   · handle_path 会去掉 /shaftcalc 前缀，后端路由就是 /api/*
+#   · 如需访问控制，在站点块外层加 basicauth（按你现有站点配置为准）
+
+redir /shaftcalc /shaftcalc/
+
+handle_path /shaftcalc/* {
+    @shaftcalc_api path /api/*
+    handle @shaftcalc_api {
+        reverse_proxy 127.0.0.1:8010
+    }
+    handle {
+        root * /var/www/shaftcalc
+        file_server
+    }
+}

@@ -1,0 +1,3650 @@
+{
+ "S0_default_shaft_key": {
+  "meta": {
+   "counts": {
+    "segments": 5,
+    "bearings": 2,
+    "gear": 1,
+    "keys": 0,
+    "loads": 0,
+    "shapes": 63
+   },
+   "dim_y": 40,
+   "label_y": 220,
+   "max_diameter": 79,
+   "origin_x": 293.1818181818182,
+   "origin_y": 180,
+   "px_per_mm": 1.281321986358849,
+   "scale": 2.562643972717698,
+   "scale_factor": 0.5,
+   "total_length": 322.82,
+   "total_px": 413.6363636363636,
+   "view": {
+    "width": 1000,
+    "height": 360
+   }
+  },
+  "shapes": [
+   {
+    "kind": "line",
+    "role": "",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 293.181818,
+    "x2": 748.181818,
+    "y1": 180,
+    "y2": 180
+   },
+   {
+    "kind": "line",
+    "role": "",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 748.181818,
+    "x2": 743.181818,
+    "y1": 180,
+    "y2": 178
+   },
+   {
+    "kind": "line",
+    "role": "",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 748.181818,
+    "x2": 743.181818,
+    "y1": 180,
+    "y2": 182
+   },
+   {
+    "kind": "line",
+    "role": "",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 293.181818,
+    "x2": 293.181818,
+    "y1": 180,
+    "y2": 55
+   },
+   {
+    "kind": "line",
+    "role": "",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 293.181818,
+    "x2": 291.181818,
+    "y1": 55,
+    "y2": 60
+   },
+   {
+    "kind": "line",
+    "role": "",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 293.181818,
+    "x2": 295.181818,
+    "y1": 55,
+    "y2": 60
+   },
+   {
+    "fill": "#46536b",
+    "h": 76.879319,
+    "kind": "rect",
+    "role": "shaft-seg",
+    "stroke": "#dbe3ef",
+    "tag": 1,
+    "w": 153.758638,
+    "width": 1,
+    "x": 293.181818,
+    "y": 141.56034
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "1",
+    "x": 370.061137,
+    "y": 136.56034
+   },
+   {
+    "fill": "#46536b",
+    "h": 89.692539,
+    "kind": "rect",
+    "role": "shaft-seg",
+    "stroke": "#dbe3ef",
+    "tag": 2,
+    "w": 99.943115,
+    "width": 1,
+    "x": 446.940457,
+    "y": 135.15373
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "2",
+    "x": 496.912014,
+    "y": 130.15373
+   },
+   {
+    "fill": "#46536b",
+    "h": 92.255183,
+    "kind": "rect",
+    "role": "shaft-seg",
+    "stroke": "#dbe3ef",
+    "tag": 3,
+    "w": 56.378167,
+    "width": 1,
+    "x": 546.883571,
+    "y": 133.872408
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "3",
+    "x": 575.072655,
+    "y": 128.872408
+   },
+   {
+    "fill": "#46536b",
+    "h": 101.224437,
+    "kind": "rect",
+    "role": "shaft-seg",
+    "stroke": "#dbe3ef",
+    "tag": 4,
+    "w": 73.765707,
+    "width": 1,
+    "x": 603.261739,
+    "y": 129.387782
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "4",
+    "x": 640.144592,
+    "y": 124.387782
+   },
+   {
+    "fill": "#46536b",
+    "h": 89.692539,
+    "kind": "rect",
+    "role": "shaft-seg",
+    "stroke": "#dbe3ef",
+    "tag": 5,
+    "w": 29.790736,
+    "width": 1,
+    "x": 677.027446,
+    "y": 135.15373
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "5",
+    "x": 691.922814,
+    "y": 130.15373
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 293.181818,
+    "x2": 446.940457,
+    "y1": 40,
+    "y2": 40
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 293.181818,
+    "x2": 288.181818,
+    "y1": 40,
+    "y2": 38
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 293.181818,
+    "x2": 288.181818,
+    "y1": 40,
+    "y2": 42
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 446.940457,
+    "x2": 451.940457,
+    "y1": 40,
+    "y2": 38
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 446.940457,
+    "x2": 451.940457,
+    "y1": 40,
+    "y2": 42
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "120.00",
+    "x": 370.061137,
+    "y": 30
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 446.940457,
+    "x2": 546.883571,
+    "y1": 40,
+    "y2": 40
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 446.940457,
+    "x2": 441.940457,
+    "y1": 40,
+    "y2": 38
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 446.940457,
+    "x2": 441.940457,
+    "y1": 40,
+    "y2": 42
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 546.883571,
+    "x2": 551.883571,
+    "y1": 40,
+    "y2": 38
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 546.883571,
+    "x2": 551.883571,
+    "y1": 40,
+    "y2": 42
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "78.00",
+    "x": 496.912014,
+    "y": 30
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 546.883571,
+    "x2": 603.261739,
+    "y1": 40,
+    "y2": 40
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 546.883571,
+    "x2": 541.883571,
+    "y1": 40,
+    "y2": 38
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 546.883571,
+    "x2": 541.883571,
+    "y1": 40,
+    "y2": 42
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 603.261739,
+    "x2": 608.261739,
+    "y1": 40,
+    "y2": 38
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 603.261739,
+    "x2": 608.261739,
+    "y1": 40,
+    "y2": 42
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "44.00",
+    "x": 575.072655,
+    "y": 30
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 603.261739,
+    "x2": 677.027446,
+    "y1": 40,
+    "y2": 40
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 603.261739,
+    "x2": 598.261739,
+    "y1": 40,
+    "y2": 38
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 603.261739,
+    "x2": 598.261739,
+    "y1": 40,
+    "y2": 42
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 677.027446,
+    "x2": 682.027446,
+    "y1": 40,
+    "y2": 38
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 677.027446,
+    "x2": 682.027446,
+    "y1": 40,
+    "y2": 42
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "57.57",
+    "x": 640.144592,
+    "y": 30
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 677.027446,
+    "x2": 706.818182,
+    "y1": 40,
+    "y2": 40
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 677.027446,
+    "x2": 672.027446,
+    "y1": 40,
+    "y2": 38
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 677.027446,
+    "x2": 672.027446,
+    "y1": 40,
+    "y2": 42
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 706.818182,
+    "x2": 711.818182,
+    "y1": 40,
+    "y2": 38
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 706.818182,
+    "x2": 711.818182,
+    "y1": 40,
+    "y2": 42
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "23.25",
+    "x": 691.922814,
+    "y": 30
+   },
+   {
+    "fill": "rgba(255,220,0,0.30)",
+    "h": 128.132199,
+    "kind": "rect",
+    "role": "bearing",
+    "stroke": "#e5c07b",
+    "tag": "DE",
+    "w": 33.634702,
+    "width": 1,
+    "x": 486.539713,
+    "y": 115.933901
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "164.03",
+    "x": 503.357064,
+    "y": 220
+   },
+   {
+    "fill": "rgba(255,220,0,0.30)",
+    "h": 128.132199,
+    "kind": "rect",
+    "role": "bearing",
+    "stroke": "#e5c07b",
+    "tag": "NDE",
+    "w": 33.634702,
+    "width": 1,
+    "x": 677.033852,
+    "y": 115.933901
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "312.70",
+    "x": 693.851203,
+    "y": 220
+   },
+   {
+    "fill": "rgba(100,200,100,0.26)",
+    "h": 256.264397,
+    "kind": "rect",
+    "role": "gear",
+    "stroke": "#7fd18a",
+    "tag": "gear",
+    "w": 66.628743,
+    "width": 1,
+    "x": 569.947367,
+    "y": 51.867801
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "242.00",
+    "x": 603.261739,
+    "y": 220
+   },
+   {
+    "kind": "line",
+    "role": "dash",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 446.940457,
+    "x2": 446.940457,
+    "y1": 175,
+    "y2": 185
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "120.00",
+    "x": 446.940457,
+    "y": 195
+   },
+   {
+    "kind": "line",
+    "role": "dash",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 546.883571,
+    "x2": 546.883571,
+    "y1": 175,
+    "y2": 185
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "198.00",
+    "x": 546.883571,
+    "y": 195
+   },
+   {
+    "kind": "line",
+    "role": "dash",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 603.261739,
+    "x2": 603.261739,
+    "y1": 175,
+    "y2": 185
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "242.00",
+    "x": 603.261739,
+    "y": 195
+   },
+   {
+    "kind": "line",
+    "role": "dash",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 677.027446,
+    "x2": 677.027446,
+    "y1": 175,
+    "y2": 185
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "299.57",
+    "x": 677.027446,
+    "y": 195
+   },
+   {
+    "kind": "line",
+    "role": "dash",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 706.818182,
+    "x2": 706.818182,
+    "y1": 175,
+    "y2": 185
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "322.82",
+    "x": 706.818182,
+    "y": 195
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 13,
+    "text": "轴向位置 (mm)",
+    "x": 520.681818,
+    "y": 355
+   }
+  ]
+ },
+ "S1_single_gear_parallel_key": {
+  "meta": {
+   "counts": {
+    "segments": 4,
+    "bearings": 2,
+    "gear": 1,
+    "keys": 0,
+    "loads": 0,
+    "shapes": 53
+   },
+   "dim_y": 40,
+   "label_y": 220,
+   "max_diameter": 55,
+   "origin_x": 293.18181818181824,
+   "origin_y": 180,
+   "px_per_mm": 1.034090909090909,
+   "scale": 2.068181818181818,
+   "scale_factor": 0.5,
+   "total_length": 400,
+   "total_px": 413.63636363636357,
+   "view": {
+    "width": 1000,
+    "height": 360
+   }
+  },
+  "shapes": [
+   {
+    "kind": "line",
+    "role": "",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 293.181818,
+    "x2": 748.181818,
+    "y1": 180,
+    "y2": 180
+   },
+   {
+    "kind": "line",
+    "role": "",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 748.181818,
+    "x2": 743.181818,
+    "y1": 180,
+    "y2": 178
+   },
+   {
+    "kind": "line",
+    "role": "",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 748.181818,
+    "x2": 743.181818,
+    "y1": 180,
+    "y2": 182
+   },
+   {
+    "kind": "line",
+    "role": "",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 293.181818,
+    "x2": 293.181818,
+    "y1": 180,
+    "y2": 55
+   },
+   {
+    "kind": "line",
+    "role": "",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 293.181818,
+    "x2": 291.181818,
+    "y1": 55,
+    "y2": 60
+   },
+   {
+    "kind": "line",
+    "role": "",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 293.181818,
+    "x2": 295.181818,
+    "y1": 55,
+    "y2": 60
+   },
+   {
+    "fill": "#46536b",
+    "h": 36.193182,
+    "kind": "rect",
+    "role": "shaft-seg",
+    "stroke": "#dbe3ef",
+    "tag": 1,
+    "w": 82.727273,
+    "width": 1,
+    "x": 293.181818,
+    "y": 161.903409
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "1",
+    "x": 334.545455,
+    "y": 156.903409
+   },
+   {
+    "fill": "#46536b",
+    "h": 46.534091,
+    "kind": "rect",
+    "role": "shaft-seg",
+    "stroke": "#dbe3ef",
+    "tag": 2,
+    "w": 124.090909,
+    "width": 1,
+    "x": 375.909091,
+    "y": 156.732955
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "2",
+    "x": 437.954545,
+    "y": 151.732955
+   },
+   {
+    "fill": "#46536b",
+    "h": 56.875,
+    "kind": "rect",
+    "role": "shaft-seg",
+    "stroke": "#dbe3ef",
+    "tag": 3,
+    "w": 124.090909,
+    "width": 1,
+    "x": 500,
+    "y": 151.5625
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "3",
+    "x": 562.045455,
+    "y": 146.5625
+   },
+   {
+    "fill": "#46536b",
+    "h": 46.534091,
+    "kind": "rect",
+    "role": "shaft-seg",
+    "stroke": "#dbe3ef",
+    "tag": 4,
+    "w": 82.727273,
+    "width": 1,
+    "x": 624.090909,
+    "y": 156.732955
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "4",
+    "x": 665.454545,
+    "y": 151.732955
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 293.181818,
+    "x2": 375.909091,
+    "y1": 40,
+    "y2": 40
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 293.181818,
+    "x2": 288.181818,
+    "y1": 40,
+    "y2": 38
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 293.181818,
+    "x2": 288.181818,
+    "y1": 40,
+    "y2": 42
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 375.909091,
+    "x2": 380.909091,
+    "y1": 40,
+    "y2": 38
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 375.909091,
+    "x2": 380.909091,
+    "y1": 40,
+    "y2": 42
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "80.00",
+    "x": 334.545455,
+    "y": 30
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 375.909091,
+    "x2": 500,
+    "y1": 40,
+    "y2": 40
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 375.909091,
+    "x2": 370.909091,
+    "y1": 40,
+    "y2": 38
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 375.909091,
+    "x2": 370.909091,
+    "y1": 40,
+    "y2": 42
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 500,
+    "x2": 505,
+    "y1": 40,
+    "y2": 38
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 500,
+    "x2": 505,
+    "y1": 40,
+    "y2": 42
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "120.00",
+    "x": 437.954545,
+    "y": 30
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 500,
+    "x2": 624.090909,
+    "y1": 40,
+    "y2": 40
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 500,
+    "x2": 495,
+    "y1": 40,
+    "y2": 38
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 500,
+    "x2": 495,
+    "y1": 40,
+    "y2": 42
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 624.090909,
+    "x2": 629.090909,
+    "y1": 40,
+    "y2": 38
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 624.090909,
+    "x2": 629.090909,
+    "y1": 40,
+    "y2": 42
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "120.00",
+    "x": 562.045455,
+    "y": 30
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 624.090909,
+    "x2": 706.818182,
+    "y1": 40,
+    "y2": 40
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 624.090909,
+    "x2": 619.090909,
+    "y1": 40,
+    "y2": 38
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 624.090909,
+    "x2": 619.090909,
+    "y1": 40,
+    "y2": 42
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 706.818182,
+    "x2": 711.818182,
+    "y1": 40,
+    "y2": 38
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 706.818182,
+    "x2": 711.818182,
+    "y1": 40,
+    "y2": 42
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "80.00",
+    "x": 665.454545,
+    "y": 30
+   },
+   {
+    "fill": "rgba(255,220,0,0.30)",
+    "h": 103.409091,
+    "kind": "rect",
+    "role": "bearing",
+    "stroke": "#e5c07b",
+    "tag": "DE",
+    "w": 27.144886,
+    "width": 1,
+    "x": 449.231307,
+    "y": 128.295455
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "164.03",
+    "x": 462.80375,
+    "y": 220
+   },
+   {
+    "fill": "rgba(255,220,0,0.30)",
+    "h": 103.409091,
+    "kind": "rect",
+    "role": "bearing",
+    "stroke": "#e5c07b",
+    "tag": "NDE",
+    "w": 27.144886,
+    "width": 1,
+    "x": 602.969602,
+    "y": 128.295455
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "312.70",
+    "x": 616.542045,
+    "y": 220
+   },
+   {
+    "fill": "rgba(100,200,100,0.26)",
+    "h": 206.818182,
+    "kind": "rect",
+    "role": "gear",
+    "stroke": "#7fd18a",
+    "tag": "gear",
+    "w": 53.772727,
+    "width": 1,
+    "x": 516.545455,
+    "y": 76.590909
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "242.00",
+    "x": 543.431818,
+    "y": 220
+   },
+   {
+    "kind": "line",
+    "role": "dash",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 375.909091,
+    "x2": 375.909091,
+    "y1": 175,
+    "y2": 185
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "80.00",
+    "x": 375.909091,
+    "y": 195
+   },
+   {
+    "kind": "line",
+    "role": "dash",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 500,
+    "x2": 500,
+    "y1": 175,
+    "y2": 185
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "200.00",
+    "x": 500,
+    "y": 195
+   },
+   {
+    "kind": "line",
+    "role": "dash",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 624.090909,
+    "x2": 624.090909,
+    "y1": 175,
+    "y2": 185
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "320.00",
+    "x": 624.090909,
+    "y": 195
+   },
+   {
+    "kind": "line",
+    "role": "dash",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 706.818182,
+    "x2": 706.818182,
+    "y1": 175,
+    "y2": 185
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "400.00",
+    "x": 706.818182,
+    "y": 195
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 13,
+    "text": "轴向位置 (mm)",
+    "x": 520.681818,
+    "y": 355
+   }
+  ]
+ },
+ "S2_gear_plus_ext_load": {
+  "meta": {
+   "counts": {
+    "segments": 4,
+    "bearings": 2,
+    "gear": 1,
+    "keys": 0,
+    "loads": 3,
+    "shapes": 75
+   },
+   "dim_y": 40,
+   "label_y": 220,
+   "max_diameter": 50,
+   "origin_x": 293.18181818181824,
+   "origin_y": 180,
+   "px_per_mm": 1.034090909090909,
+   "scale": 2.068181818181818,
+   "scale_factor": 0.5,
+   "total_length": 400,
+   "total_px": 413.63636363636357,
+   "view": {
+    "width": 1000,
+    "height": 360
+   }
+  },
+  "shapes": [
+   {
+    "kind": "line",
+    "role": "",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 293.181818,
+    "x2": 748.181818,
+    "y1": 180,
+    "y2": 180
+   },
+   {
+    "kind": "line",
+    "role": "",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 748.181818,
+    "x2": 743.181818,
+    "y1": 180,
+    "y2": 178
+   },
+   {
+    "kind": "line",
+    "role": "",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 748.181818,
+    "x2": 743.181818,
+    "y1": 180,
+    "y2": 182
+   },
+   {
+    "kind": "line",
+    "role": "",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 293.181818,
+    "x2": 293.181818,
+    "y1": 180,
+    "y2": 55
+   },
+   {
+    "kind": "line",
+    "role": "",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 293.181818,
+    "x2": 291.181818,
+    "y1": 55,
+    "y2": 60
+   },
+   {
+    "kind": "line",
+    "role": "",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 293.181818,
+    "x2": 295.181818,
+    "y1": 55,
+    "y2": 60
+   },
+   {
+    "fill": "#46536b",
+    "h": 31.022727,
+    "kind": "rect",
+    "role": "shaft-seg",
+    "stroke": "#dbe3ef",
+    "tag": 1,
+    "w": 62.045455,
+    "width": 1,
+    "x": 293.181818,
+    "y": 164.488636
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "1",
+    "x": 324.204545,
+    "y": 159.488636
+   },
+   {
+    "fill": "#46536b",
+    "h": 41.363636,
+    "kind": "rect",
+    "role": "shaft-seg",
+    "stroke": "#dbe3ef",
+    "tag": 2,
+    "w": 144.772727,
+    "width": 1,
+    "x": 355.227273,
+    "y": 159.318182
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "2",
+    "x": 427.613636,
+    "y": 154.318182
+   },
+   {
+    "fill": "#46536b",
+    "h": 51.704545,
+    "kind": "rect",
+    "role": "shaft-seg",
+    "stroke": "#dbe3ef",
+    "tag": 3,
+    "w": 144.772727,
+    "width": 1,
+    "x": 500,
+    "y": 154.147727
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "3",
+    "x": 572.386364,
+    "y": 149.147727
+   },
+   {
+    "fill": "#46536b",
+    "h": 41.363636,
+    "kind": "rect",
+    "role": "shaft-seg",
+    "stroke": "#dbe3ef",
+    "tag": 4,
+    "w": 62.045455,
+    "width": 1,
+    "x": 644.772727,
+    "y": 159.318182
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "4",
+    "x": 675.795455,
+    "y": 154.318182
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 293.181818,
+    "x2": 355.227273,
+    "y1": 40,
+    "y2": 40
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 293.181818,
+    "x2": 288.181818,
+    "y1": 40,
+    "y2": 38
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 293.181818,
+    "x2": 288.181818,
+    "y1": 40,
+    "y2": 42
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 355.227273,
+    "x2": 360.227273,
+    "y1": 40,
+    "y2": 38
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 355.227273,
+    "x2": 360.227273,
+    "y1": 40,
+    "y2": 42
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "60.00",
+    "x": 324.204545,
+    "y": 30
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 355.227273,
+    "x2": 500,
+    "y1": 40,
+    "y2": 40
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 355.227273,
+    "x2": 350.227273,
+    "y1": 40,
+    "y2": 38
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 355.227273,
+    "x2": 350.227273,
+    "y1": 40,
+    "y2": 42
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 500,
+    "x2": 505,
+    "y1": 40,
+    "y2": 38
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 500,
+    "x2": 505,
+    "y1": 40,
+    "y2": 42
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "140.00",
+    "x": 427.613636,
+    "y": 30
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 500,
+    "x2": 644.772727,
+    "y1": 40,
+    "y2": 40
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 500,
+    "x2": 495,
+    "y1": 40,
+    "y2": 38
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 500,
+    "x2": 495,
+    "y1": 40,
+    "y2": 42
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 644.772727,
+    "x2": 649.772727,
+    "y1": 40,
+    "y2": 38
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 644.772727,
+    "x2": 649.772727,
+    "y1": 40,
+    "y2": 42
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "140.00",
+    "x": 572.386364,
+    "y": 30
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 644.772727,
+    "x2": 706.818182,
+    "y1": 40,
+    "y2": 40
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 644.772727,
+    "x2": 639.772727,
+    "y1": 40,
+    "y2": 38
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 644.772727,
+    "x2": 639.772727,
+    "y1": 40,
+    "y2": 42
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 706.818182,
+    "x2": 711.818182,
+    "y1": 40,
+    "y2": 38
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 706.818182,
+    "x2": 711.818182,
+    "y1": 40,
+    "y2": 42
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "60.00",
+    "x": 675.795455,
+    "y": 30
+   },
+   {
+    "fill": "rgba(255,220,0,0.30)",
+    "h": 103.409091,
+    "kind": "rect",
+    "role": "bearing",
+    "stroke": "#e5c07b",
+    "tag": "DE",
+    "w": 27.144886,
+    "width": 1,
+    "x": 449.231307,
+    "y": 128.295455
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "164.03",
+    "x": 462.80375,
+    "y": 220
+   },
+   {
+    "fill": "rgba(255,220,0,0.30)",
+    "h": 103.409091,
+    "kind": "rect",
+    "role": "bearing",
+    "stroke": "#e5c07b",
+    "tag": "NDE",
+    "w": 27.144886,
+    "width": 1,
+    "x": 602.969602,
+    "y": 128.295455
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "312.70",
+    "x": 616.542045,
+    "y": 220
+   },
+   {
+    "fill": "rgba(100,200,100,0.26)",
+    "h": 206.818182,
+    "kind": "rect",
+    "role": "gear",
+    "stroke": "#7fd18a",
+    "tag": "gear",
+    "w": 53.772727,
+    "width": 1,
+    "x": 516.545455,
+    "y": 76.590909
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "242.00",
+    "x": 543.431818,
+    "y": 220
+   },
+   {
+    "kind": "line",
+    "role": "dash",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 355.227273,
+    "x2": 355.227273,
+    "y1": 175,
+    "y2": 185
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "60.00",
+    "x": 355.227273,
+    "y": 195
+   },
+   {
+    "kind": "line",
+    "role": "dash",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 500,
+    "x2": 500,
+    "y1": 175,
+    "y2": 185
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "200.00",
+    "x": 500,
+    "y": 195
+   },
+   {
+    "kind": "line",
+    "role": "dash",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 644.772727,
+    "x2": 644.772727,
+    "y1": 175,
+    "y2": 185
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "340.00",
+    "x": 644.772727,
+    "y": 195
+   },
+   {
+    "kind": "line",
+    "role": "dash",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 706.818182,
+    "x2": 706.818182,
+    "y1": 175,
+    "y2": 185
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "400.00",
+    "x": 706.818182,
+    "y": 195
+   },
+   {
+    "kind": "line",
+    "role": "load",
+    "stroke": "#5b9bff",
+    "width": 2,
+    "x1": 375.909091,
+    "x2": 375.909091,
+    "y1": 142.5,
+    "y2": 172.5
+   },
+   {
+    "kind": "line",
+    "role": "load",
+    "stroke": "#5b9bff",
+    "width": 2,
+    "x1": 375.909091,
+    "x2": 368.909091,
+    "y1": 172.5,
+    "y2": 157.5
+   },
+   {
+    "kind": "line",
+    "role": "load",
+    "stroke": "#5b9bff",
+    "width": 2,
+    "x1": 375.909091,
+    "x2": 382.909091,
+    "y1": 172.5,
+    "y2": 157.5
+   },
+   {
+    "anchor": "middle",
+    "fill": "#5b9bff",
+    "kind": "text",
+    "size": 11,
+    "text": "径向力",
+    "x": 375.909091,
+    "y": 132.5
+   },
+   {
+    "anchor": "middle",
+    "fill": "#5b9bff",
+    "kind": "text",
+    "size": 11,
+    "text": "80.00",
+    "x": 375.909091,
+    "y": 220
+   },
+   {
+    "kind": "line",
+    "role": "dash",
+    "stroke": "#5b9bff",
+    "width": 1,
+    "x1": 375.909091,
+    "x2": 375.909091,
+    "y1": 180,
+    "y2": 220
+   },
+   {
+    "cx": 334.545455,
+    "cy": 155,
+    "fill": "none",
+    "kind": "circle",
+    "r": 8,
+    "stroke": "#c678dd",
+    "width": 2
+   },
+   {
+    "kind": "line",
+    "role": "load",
+    "stroke": "#c678dd",
+    "width": 2,
+    "x1": 314.545455,
+    "x2": 326.545455,
+    "y1": 155,
+    "y2": 155
+   },
+   {
+    "kind": "line",
+    "role": "load",
+    "stroke": "#c678dd",
+    "width": 2,
+    "x1": 314.545455,
+    "x2": 320.545455,
+    "y1": 155,
+    "y2": 149
+   },
+   {
+    "kind": "line",
+    "role": "load",
+    "stroke": "#c678dd",
+    "width": 2,
+    "x1": 314.545455,
+    "x2": 320.545455,
+    "y1": 155,
+    "y2": 161
+   },
+   {
+    "kind": "line",
+    "role": "load",
+    "stroke": "#c678dd",
+    "width": 2,
+    "x1": 342.545455,
+    "x2": 354.545455,
+    "y1": 155,
+    "y2": 155
+   },
+   {
+    "kind": "line",
+    "role": "load",
+    "stroke": "#c678dd",
+    "width": 2,
+    "x1": 354.545455,
+    "x2": 348.545455,
+    "y1": 155,
+    "y2": 149
+   },
+   {
+    "kind": "line",
+    "role": "load",
+    "stroke": "#c678dd",
+    "width": 2,
+    "x1": 354.545455,
+    "x2": 348.545455,
+    "y1": 155,
+    "y2": 161
+   },
+   {
+    "anchor": "middle",
+    "fill": "#c678dd",
+    "kind": "text",
+    "size": 11,
+    "text": "弯矩",
+    "x": 334.545455,
+    "y": 137
+   },
+   {
+    "anchor": "middle",
+    "fill": "#c678dd",
+    "kind": "text",
+    "size": 11,
+    "text": "40.00",
+    "x": 334.545455,
+    "y": 220
+   },
+   {
+    "kind": "line",
+    "role": "dash",
+    "stroke": "#c678dd",
+    "width": 1,
+    "x1": 334.545455,
+    "x2": 334.545455,
+    "y1": 180,
+    "y2": 220
+   },
+   {
+    "kind": "line",
+    "role": "load",
+    "stroke": "#ffa64d",
+    "width": 2,
+    "x1": 293.181818,
+    "x2": 333.181818,
+    "y1": 130,
+    "y2": 130
+   },
+   {
+    "kind": "line",
+    "role": "load",
+    "stroke": "#ffa64d",
+    "width": 2,
+    "x1": 333.181818,
+    "x2": 326.181818,
+    "y1": 130,
+    "y2": 123
+   },
+   {
+    "kind": "line",
+    "role": "load",
+    "stroke": "#ffa64d",
+    "width": 2,
+    "x1": 333.181818,
+    "x2": 326.181818,
+    "y1": 130,
+    "y2": 137
+   },
+   {
+    "anchor": "middle",
+    "fill": "#ffa64d",
+    "kind": "text",
+    "size": 11,
+    "text": "轴向力",
+    "x": 343.181818,
+    "y": 115
+   },
+   {
+    "anchor": "middle",
+    "fill": "#ffa64d",
+    "kind": "text",
+    "size": 11,
+    "text": "800.00 N",
+    "x": 293.181818,
+    "y": 220
+   },
+   {
+    "kind": "line",
+    "role": "dash",
+    "stroke": "#ffa64d",
+    "width": 1,
+    "x1": 293.181818,
+    "x2": 293.181818,
+    "y1": 180,
+    "y2": 220
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 13,
+    "text": "轴向位置 (mm)",
+    "x": 520.681818,
+    "y": 355
+   }
+  ]
+ },
+ "S3_splined_key_notch": {
+  "meta": {
+   "counts": {
+    "segments": 4,
+    "bearings": 2,
+    "gear": 1,
+    "keys": 0,
+    "loads": 0,
+    "shapes": 53
+   },
+   "dim_y": 40,
+   "label_y": 220,
+   "max_diameter": 52,
+   "origin_x": 293.18181818181824,
+   "origin_y": 180,
+   "px_per_mm": 1.034090909090909,
+   "scale": 2.068181818181818,
+   "scale_factor": 0.5,
+   "total_length": 400,
+   "total_px": 413.63636363636357,
+   "view": {
+    "width": 1000,
+    "height": 360
+   }
+  },
+  "shapes": [
+   {
+    "kind": "line",
+    "role": "",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 293.181818,
+    "x2": 748.181818,
+    "y1": 180,
+    "y2": 180
+   },
+   {
+    "kind": "line",
+    "role": "",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 748.181818,
+    "x2": 743.181818,
+    "y1": 180,
+    "y2": 178
+   },
+   {
+    "kind": "line",
+    "role": "",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 748.181818,
+    "x2": 743.181818,
+    "y1": 180,
+    "y2": 182
+   },
+   {
+    "kind": "line",
+    "role": "",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 293.181818,
+    "x2": 293.181818,
+    "y1": 180,
+    "y2": 55
+   },
+   {
+    "kind": "line",
+    "role": "",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 293.181818,
+    "x2": 291.181818,
+    "y1": 55,
+    "y2": 60
+   },
+   {
+    "kind": "line",
+    "role": "",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 293.181818,
+    "x2": 295.181818,
+    "y1": 55,
+    "y2": 60
+   },
+   {
+    "fill": "#46536b",
+    "h": 33.090909,
+    "kind": "rect",
+    "role": "shaft-seg",
+    "stroke": "#dbe3ef",
+    "tag": 1,
+    "w": 72.386364,
+    "width": 1,
+    "x": 293.181818,
+    "y": 163.454545
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "1",
+    "x": 329.375,
+    "y": 158.454545
+   },
+   {
+    "fill": "#46536b",
+    "h": 43.431818,
+    "kind": "rect",
+    "role": "shaft-seg",
+    "stroke": "#dbe3ef",
+    "tag": 2,
+    "w": 134.431818,
+    "width": 1,
+    "x": 365.568182,
+    "y": 158.284091
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "2",
+    "x": 432.784091,
+    "y": 153.284091
+   },
+   {
+    "fill": "#46536b",
+    "h": 53.772727,
+    "kind": "rect",
+    "role": "shaft-seg",
+    "stroke": "#dbe3ef",
+    "tag": 3,
+    "w": 134.431818,
+    "width": 1,
+    "x": 500,
+    "y": 153.113636
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "3",
+    "x": 567.215909,
+    "y": 148.113636
+   },
+   {
+    "fill": "#46536b",
+    "h": 43.431818,
+    "kind": "rect",
+    "role": "shaft-seg",
+    "stroke": "#dbe3ef",
+    "tag": 4,
+    "w": 72.386364,
+    "width": 1,
+    "x": 634.431818,
+    "y": 158.284091
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "4",
+    "x": 670.625,
+    "y": 153.284091
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 293.181818,
+    "x2": 365.568182,
+    "y1": 40,
+    "y2": 40
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 293.181818,
+    "x2": 288.181818,
+    "y1": 40,
+    "y2": 38
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 293.181818,
+    "x2": 288.181818,
+    "y1": 40,
+    "y2": 42
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 365.568182,
+    "x2": 370.568182,
+    "y1": 40,
+    "y2": 38
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 365.568182,
+    "x2": 370.568182,
+    "y1": 40,
+    "y2": 42
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "70.00",
+    "x": 329.375,
+    "y": 30
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 365.568182,
+    "x2": 500,
+    "y1": 40,
+    "y2": 40
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 365.568182,
+    "x2": 360.568182,
+    "y1": 40,
+    "y2": 38
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 365.568182,
+    "x2": 360.568182,
+    "y1": 40,
+    "y2": 42
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 500,
+    "x2": 505,
+    "y1": 40,
+    "y2": 38
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 500,
+    "x2": 505,
+    "y1": 40,
+    "y2": 42
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "130.00",
+    "x": 432.784091,
+    "y": 30
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 500,
+    "x2": 634.431818,
+    "y1": 40,
+    "y2": 40
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 500,
+    "x2": 495,
+    "y1": 40,
+    "y2": 38
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 500,
+    "x2": 495,
+    "y1": 40,
+    "y2": 42
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 634.431818,
+    "x2": 639.431818,
+    "y1": 40,
+    "y2": 38
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 634.431818,
+    "x2": 639.431818,
+    "y1": 40,
+    "y2": 42
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "130.00",
+    "x": 567.215909,
+    "y": 30
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 634.431818,
+    "x2": 706.818182,
+    "y1": 40,
+    "y2": 40
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 634.431818,
+    "x2": 629.431818,
+    "y1": 40,
+    "y2": 38
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 634.431818,
+    "x2": 629.431818,
+    "y1": 40,
+    "y2": 42
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 706.818182,
+    "x2": 711.818182,
+    "y1": 40,
+    "y2": 38
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 706.818182,
+    "x2": 711.818182,
+    "y1": 40,
+    "y2": 42
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "70.00",
+    "x": 670.625,
+    "y": 30
+   },
+   {
+    "fill": "rgba(255,220,0,0.30)",
+    "h": 103.409091,
+    "kind": "rect",
+    "role": "bearing",
+    "stroke": "#e5c07b",
+    "tag": "DE",
+    "w": 27.144886,
+    "width": 1,
+    "x": 449.231307,
+    "y": 128.295455
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "164.03",
+    "x": 462.80375,
+    "y": 220
+   },
+   {
+    "fill": "rgba(255,220,0,0.30)",
+    "h": 103.409091,
+    "kind": "rect",
+    "role": "bearing",
+    "stroke": "#e5c07b",
+    "tag": "NDE",
+    "w": 27.144886,
+    "width": 1,
+    "x": 602.969602,
+    "y": 128.295455
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "312.70",
+    "x": 616.542045,
+    "y": 220
+   },
+   {
+    "fill": "rgba(100,200,100,0.26)",
+    "h": 206.818182,
+    "kind": "rect",
+    "role": "gear",
+    "stroke": "#7fd18a",
+    "tag": "gear",
+    "w": 53.772727,
+    "width": 1,
+    "x": 516.545455,
+    "y": 76.590909
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "242.00",
+    "x": 543.431818,
+    "y": 220
+   },
+   {
+    "kind": "line",
+    "role": "dash",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 365.568182,
+    "x2": 365.568182,
+    "y1": 175,
+    "y2": 185
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "70.00",
+    "x": 365.568182,
+    "y": 195
+   },
+   {
+    "kind": "line",
+    "role": "dash",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 500,
+    "x2": 500,
+    "y1": 175,
+    "y2": 185
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "200.00",
+    "x": 500,
+    "y": 195
+   },
+   {
+    "kind": "line",
+    "role": "dash",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 634.431818,
+    "x2": 634.431818,
+    "y1": 175,
+    "y2": 185
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "330.00",
+    "x": 634.431818,
+    "y": 195
+   },
+   {
+    "kind": "line",
+    "role": "dash",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 706.818182,
+    "x2": 706.818182,
+    "y1": 175,
+    "y2": 185
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "400.00",
+    "x": 706.818182,
+    "y": 195
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 13,
+    "text": "轴向位置 (mm)",
+    "x": 520.681818,
+    "y": 355
+   }
+  ]
+ },
+ "S4_transverse_hole_notch": {
+  "meta": {
+   "counts": {
+    "segments": 4,
+    "bearings": 2,
+    "gear": 1,
+    "keys": 0,
+    "loads": 0,
+    "shapes": 53
+   },
+   "dim_y": 40,
+   "label_y": 220,
+   "max_diameter": 55,
+   "origin_x": 293.18181818181824,
+   "origin_y": 180,
+   "px_per_mm": 1.034090909090909,
+   "scale": 2.068181818181818,
+   "scale_factor": 0.5,
+   "total_length": 400,
+   "total_px": 413.63636363636357,
+   "view": {
+    "width": 1000,
+    "height": 360
+   }
+  },
+  "shapes": [
+   {
+    "kind": "line",
+    "role": "",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 293.181818,
+    "x2": 748.181818,
+    "y1": 180,
+    "y2": 180
+   },
+   {
+    "kind": "line",
+    "role": "",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 748.181818,
+    "x2": 743.181818,
+    "y1": 180,
+    "y2": 178
+   },
+   {
+    "kind": "line",
+    "role": "",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 748.181818,
+    "x2": 743.181818,
+    "y1": 180,
+    "y2": 182
+   },
+   {
+    "kind": "line",
+    "role": "",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 293.181818,
+    "x2": 293.181818,
+    "y1": 180,
+    "y2": 55
+   },
+   {
+    "kind": "line",
+    "role": "",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 293.181818,
+    "x2": 291.181818,
+    "y1": 55,
+    "y2": 60
+   },
+   {
+    "kind": "line",
+    "role": "",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 293.181818,
+    "x2": 295.181818,
+    "y1": 55,
+    "y2": 60
+   },
+   {
+    "fill": "#46536b",
+    "h": 36.193182,
+    "kind": "rect",
+    "role": "shaft-seg",
+    "stroke": "#dbe3ef",
+    "tag": 1,
+    "w": 82.727273,
+    "width": 1,
+    "x": 293.181818,
+    "y": 161.903409
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "1",
+    "x": 334.545455,
+    "y": 156.903409
+   },
+   {
+    "fill": "#46536b",
+    "h": 46.534091,
+    "kind": "rect",
+    "role": "shaft-seg",
+    "stroke": "#dbe3ef",
+    "tag": 2,
+    "w": 124.090909,
+    "width": 1,
+    "x": 375.909091,
+    "y": 156.732955
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "2",
+    "x": 437.954545,
+    "y": 151.732955
+   },
+   {
+    "fill": "#46536b",
+    "h": 56.875,
+    "kind": "rect",
+    "role": "shaft-seg",
+    "stroke": "#dbe3ef",
+    "tag": 3,
+    "w": 124.090909,
+    "width": 1,
+    "x": 500,
+    "y": 151.5625
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "3",
+    "x": 562.045455,
+    "y": 146.5625
+   },
+   {
+    "fill": "#46536b",
+    "h": 46.534091,
+    "kind": "rect",
+    "role": "shaft-seg",
+    "stroke": "#dbe3ef",
+    "tag": 4,
+    "w": 82.727273,
+    "width": 1,
+    "x": 624.090909,
+    "y": 156.732955
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "4",
+    "x": 665.454545,
+    "y": 151.732955
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 293.181818,
+    "x2": 375.909091,
+    "y1": 40,
+    "y2": 40
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 293.181818,
+    "x2": 288.181818,
+    "y1": 40,
+    "y2": 38
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 293.181818,
+    "x2": 288.181818,
+    "y1": 40,
+    "y2": 42
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 375.909091,
+    "x2": 380.909091,
+    "y1": 40,
+    "y2": 38
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 375.909091,
+    "x2": 380.909091,
+    "y1": 40,
+    "y2": 42
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "80.00",
+    "x": 334.545455,
+    "y": 30
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 375.909091,
+    "x2": 500,
+    "y1": 40,
+    "y2": 40
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 375.909091,
+    "x2": 370.909091,
+    "y1": 40,
+    "y2": 38
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 375.909091,
+    "x2": 370.909091,
+    "y1": 40,
+    "y2": 42
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 500,
+    "x2": 505,
+    "y1": 40,
+    "y2": 38
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 500,
+    "x2": 505,
+    "y1": 40,
+    "y2": 42
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "120.00",
+    "x": 437.954545,
+    "y": 30
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 500,
+    "x2": 624.090909,
+    "y1": 40,
+    "y2": 40
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 500,
+    "x2": 495,
+    "y1": 40,
+    "y2": 38
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 500,
+    "x2": 495,
+    "y1": 40,
+    "y2": 42
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 624.090909,
+    "x2": 629.090909,
+    "y1": 40,
+    "y2": 38
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 624.090909,
+    "x2": 629.090909,
+    "y1": 40,
+    "y2": 42
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "120.00",
+    "x": 562.045455,
+    "y": 30
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 624.090909,
+    "x2": 706.818182,
+    "y1": 40,
+    "y2": 40
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 624.090909,
+    "x2": 619.090909,
+    "y1": 40,
+    "y2": 38
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 624.090909,
+    "x2": 619.090909,
+    "y1": 40,
+    "y2": 42
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 706.818182,
+    "x2": 711.818182,
+    "y1": 40,
+    "y2": 38
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 706.818182,
+    "x2": 711.818182,
+    "y1": 40,
+    "y2": 42
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "80.00",
+    "x": 665.454545,
+    "y": 30
+   },
+   {
+    "fill": "rgba(255,220,0,0.30)",
+    "h": 103.409091,
+    "kind": "rect",
+    "role": "bearing",
+    "stroke": "#e5c07b",
+    "tag": "DE",
+    "w": 27.144886,
+    "width": 1,
+    "x": 449.231307,
+    "y": 128.295455
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "164.03",
+    "x": 462.80375,
+    "y": 220
+   },
+   {
+    "fill": "rgba(255,220,0,0.30)",
+    "h": 103.409091,
+    "kind": "rect",
+    "role": "bearing",
+    "stroke": "#e5c07b",
+    "tag": "NDE",
+    "w": 27.144886,
+    "width": 1,
+    "x": 602.969602,
+    "y": 128.295455
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "312.70",
+    "x": 616.542045,
+    "y": 220
+   },
+   {
+    "fill": "rgba(100,200,100,0.26)",
+    "h": 206.818182,
+    "kind": "rect",
+    "role": "gear",
+    "stroke": "#7fd18a",
+    "tag": "gear",
+    "w": 53.772727,
+    "width": 1,
+    "x": 516.545455,
+    "y": 76.590909
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "242.00",
+    "x": 543.431818,
+    "y": 220
+   },
+   {
+    "kind": "line",
+    "role": "dash",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 375.909091,
+    "x2": 375.909091,
+    "y1": 175,
+    "y2": 185
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "80.00",
+    "x": 375.909091,
+    "y": 195
+   },
+   {
+    "kind": "line",
+    "role": "dash",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 500,
+    "x2": 500,
+    "y1": 175,
+    "y2": 185
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "200.00",
+    "x": 500,
+    "y": 195
+   },
+   {
+    "kind": "line",
+    "role": "dash",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 624.090909,
+    "x2": 624.090909,
+    "y1": 175,
+    "y2": 185
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "320.00",
+    "x": 624.090909,
+    "y": 195
+   },
+   {
+    "kind": "line",
+    "role": "dash",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 706.818182,
+    "x2": 706.818182,
+    "y1": 175,
+    "y2": 185
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "400.00",
+    "x": 706.818182,
+    "y": 195
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 13,
+    "text": "轴向位置 (mm)",
+    "x": 520.681818,
+    "y": 355
+   }
+  ]
+ },
+ "S5_rect_notch": {
+  "meta": {
+   "counts": {
+    "segments": 4,
+    "bearings": 2,
+    "gear": 1,
+    "keys": 0,
+    "loads": 0,
+    "shapes": 53
+   },
+   "dim_y": 40,
+   "label_y": 220,
+   "max_diameter": 55,
+   "origin_x": 293.18181818181824,
+   "origin_y": 180,
+   "px_per_mm": 1.034090909090909,
+   "scale": 2.068181818181818,
+   "scale_factor": 0.5,
+   "total_length": 400,
+   "total_px": 413.63636363636357,
+   "view": {
+    "width": 1000,
+    "height": 360
+   }
+  },
+  "shapes": [
+   {
+    "kind": "line",
+    "role": "",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 293.181818,
+    "x2": 748.181818,
+    "y1": 180,
+    "y2": 180
+   },
+   {
+    "kind": "line",
+    "role": "",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 748.181818,
+    "x2": 743.181818,
+    "y1": 180,
+    "y2": 178
+   },
+   {
+    "kind": "line",
+    "role": "",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 748.181818,
+    "x2": 743.181818,
+    "y1": 180,
+    "y2": 182
+   },
+   {
+    "kind": "line",
+    "role": "",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 293.181818,
+    "x2": 293.181818,
+    "y1": 180,
+    "y2": 55
+   },
+   {
+    "kind": "line",
+    "role": "",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 293.181818,
+    "x2": 291.181818,
+    "y1": 55,
+    "y2": 60
+   },
+   {
+    "kind": "line",
+    "role": "",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 293.181818,
+    "x2": 295.181818,
+    "y1": 55,
+    "y2": 60
+   },
+   {
+    "fill": "#46536b",
+    "h": 36.193182,
+    "kind": "rect",
+    "role": "shaft-seg",
+    "stroke": "#dbe3ef",
+    "tag": 1,
+    "w": 82.727273,
+    "width": 1,
+    "x": 293.181818,
+    "y": 161.903409
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "1",
+    "x": 334.545455,
+    "y": 156.903409
+   },
+   {
+    "fill": "#46536b",
+    "h": 46.534091,
+    "kind": "rect",
+    "role": "shaft-seg",
+    "stroke": "#dbe3ef",
+    "tag": 2,
+    "w": 124.090909,
+    "width": 1,
+    "x": 375.909091,
+    "y": 156.732955
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "2",
+    "x": 437.954545,
+    "y": 151.732955
+   },
+   {
+    "fill": "#46536b",
+    "h": 56.875,
+    "kind": "rect",
+    "role": "shaft-seg",
+    "stroke": "#dbe3ef",
+    "tag": 3,
+    "w": 124.090909,
+    "width": 1,
+    "x": 500,
+    "y": 151.5625
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "3",
+    "x": 562.045455,
+    "y": 146.5625
+   },
+   {
+    "fill": "#46536b",
+    "h": 46.534091,
+    "kind": "rect",
+    "role": "shaft-seg",
+    "stroke": "#dbe3ef",
+    "tag": 4,
+    "w": 82.727273,
+    "width": 1,
+    "x": 624.090909,
+    "y": 156.732955
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "4",
+    "x": 665.454545,
+    "y": 151.732955
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 293.181818,
+    "x2": 375.909091,
+    "y1": 40,
+    "y2": 40
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 293.181818,
+    "x2": 288.181818,
+    "y1": 40,
+    "y2": 38
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 293.181818,
+    "x2": 288.181818,
+    "y1": 40,
+    "y2": 42
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 375.909091,
+    "x2": 380.909091,
+    "y1": 40,
+    "y2": 38
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 375.909091,
+    "x2": 380.909091,
+    "y1": 40,
+    "y2": 42
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "80.00",
+    "x": 334.545455,
+    "y": 30
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 375.909091,
+    "x2": 500,
+    "y1": 40,
+    "y2": 40
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 375.909091,
+    "x2": 370.909091,
+    "y1": 40,
+    "y2": 38
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 375.909091,
+    "x2": 370.909091,
+    "y1": 40,
+    "y2": 42
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 500,
+    "x2": 505,
+    "y1": 40,
+    "y2": 38
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 500,
+    "x2": 505,
+    "y1": 40,
+    "y2": 42
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "120.00",
+    "x": 437.954545,
+    "y": 30
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 500,
+    "x2": 624.090909,
+    "y1": 40,
+    "y2": 40
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 500,
+    "x2": 495,
+    "y1": 40,
+    "y2": 38
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 500,
+    "x2": 495,
+    "y1": 40,
+    "y2": 42
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 624.090909,
+    "x2": 629.090909,
+    "y1": 40,
+    "y2": 38
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 624.090909,
+    "x2": 629.090909,
+    "y1": 40,
+    "y2": 42
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "120.00",
+    "x": 562.045455,
+    "y": 30
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 624.090909,
+    "x2": 706.818182,
+    "y1": 40,
+    "y2": 40
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 624.090909,
+    "x2": 619.090909,
+    "y1": 40,
+    "y2": 38
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 624.090909,
+    "x2": 619.090909,
+    "y1": 40,
+    "y2": 42
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 706.818182,
+    "x2": 711.818182,
+    "y1": 40,
+    "y2": 38
+   },
+   {
+    "kind": "line",
+    "role": "dim",
+    "stroke": "#dbe3ef",
+    "width": 1,
+    "x1": 706.818182,
+    "x2": 711.818182,
+    "y1": 40,
+    "y2": 42
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "80.00",
+    "x": 665.454545,
+    "y": 30
+   },
+   {
+    "fill": "rgba(255,220,0,0.30)",
+    "h": 103.409091,
+    "kind": "rect",
+    "role": "bearing",
+    "stroke": "#e5c07b",
+    "tag": "DE",
+    "w": 27.144886,
+    "width": 1,
+    "x": 449.231307,
+    "y": 128.295455
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "164.03",
+    "x": 462.80375,
+    "y": 220
+   },
+   {
+    "fill": "rgba(255,220,0,0.30)",
+    "h": 103.409091,
+    "kind": "rect",
+    "role": "bearing",
+    "stroke": "#e5c07b",
+    "tag": "NDE",
+    "w": 27.144886,
+    "width": 1,
+    "x": 602.969602,
+    "y": 128.295455
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "312.70",
+    "x": 616.542045,
+    "y": 220
+   },
+   {
+    "fill": "rgba(100,200,100,0.26)",
+    "h": 206.818182,
+    "kind": "rect",
+    "role": "gear",
+    "stroke": "#7fd18a",
+    "tag": "gear",
+    "w": 53.772727,
+    "width": 1,
+    "x": 516.545455,
+    "y": 76.590909
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "242.00",
+    "x": 543.431818,
+    "y": 220
+   },
+   {
+    "kind": "line",
+    "role": "dash",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 375.909091,
+    "x2": 375.909091,
+    "y1": 175,
+    "y2": 185
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "80.00",
+    "x": 375.909091,
+    "y": 195
+   },
+   {
+    "kind": "line",
+    "role": "dash",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 500,
+    "x2": 500,
+    "y1": 175,
+    "y2": 185
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "200.00",
+    "x": 500,
+    "y": 195
+   },
+   {
+    "kind": "line",
+    "role": "dash",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 624.090909,
+    "x2": 624.090909,
+    "y1": 175,
+    "y2": 185
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "320.00",
+    "x": 624.090909,
+    "y": 195
+   },
+   {
+    "kind": "line",
+    "role": "dash",
+    "stroke": "#8892a4",
+    "width": 1,
+    "x1": 706.818182,
+    "x2": 706.818182,
+    "y1": 175,
+    "y2": 185
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 11,
+    "text": "400.00",
+    "x": 706.818182,
+    "y": 195
+   },
+   {
+    "anchor": "middle",
+    "fill": "#dbe3ef",
+    "kind": "text",
+    "size": 13,
+    "text": "轴向位置 (mm)",
+    "x": 520.681818,
+    "y": 355
+   }
+  ]
+ }
+}

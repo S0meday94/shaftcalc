@@ -1,0 +1,40 @@
+__pycache__/
+*.pyc
+
+# 运行/测试产物与日志（P2 整理，2026-12-27）
+.pytest_cache/
+*.log
+logs/
+*.tmp
+tests/snap/*.log
+tests/snap/_w3_payload.json
+# W4：Node 测试用的真实 API 响应（每次 dump_payloads_all.py 重新生成，不入库）
+tests/snap/_payload_*.json
+# 工作快照：每次 run_regression 都重新生成，不入库。
+# 入库的只有 __before（重构前历史记录）与 __golden（当前金标）。
+tests/snap/*__P.json
+tests/snap/*__after.json
+tests/snap/*__rampfix.json
+tests/snap/*__sr*.json
+tests/snap/*__W3b.json
+tests/snap/*__final.json
+# 阶段性快照（W0~W3b）与工作快照：可由各提交重生成，不入库
+tests/snap/*__W[0-9].json
+tests/snap/*__W[0-9]b.json
+# 临时工作快照：任何非 __before / __golden 的后缀都不该入库
+tests/snap/*__FIX*.json
+tests/snap/*__dbg*.json
+# 上面是黑名单，漏后缀是常态（曾漏掉 __mid/__MID 共 24 个文件跑到 git status 里）。
+# 收敛为白名单：snap 目录**只允许** __before（重构前基线）与 __golden（当前金标）入库。
+# 新增工作快照后缀无需再改这里。
+tests/snap/*.json
+!tests/snap/*__before.json
+!tests/snap/*__golden.json
+
+# CI 真源在 deploy/ci.yml；这份是本地副本（推 workflow 需 PAT 的 workflow scope，当前 token 没有）
+.github/workflows/ci.yml
+
+# 本地一键启动（run.sh / run.bat）的产物：venv 与本地数据目录（报告 / FEM 缓存 / 日志）
+.venv/
+.venv-viz/
+.local/
